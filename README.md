@@ -1,43 +1,67 @@
-# Hi, I'm Magesh Anand U 👋
+<div align="center">
 
-### Computer Science Undergraduate | Full-Stack Developer | AI/ML Enthusiast | Blockchain Explorer
+# Magesh Anand U
 
-I'm a Computer Science and Engineering undergraduate at **Chennai Institute of Technology**, passionate about software development, artificial intelligence, and emerging technologies.
+**Computer Science Undergraduate · Full-Stack Developer · AI/ML Enthusiast · Blockchain Explorer**
 
-I enjoy exploring new technologies, solving challenging problems, and building innovative solutions that address real-world challenges.
+<sub>Building scalable applications and solving real-world problems, one commit at a time.</sub>
 
-## 🎓 Education
+<br/>
 
-**B.E. Computer Science and Engineering**  
-Chennai Institute of Technology, Chennai
+![LeetCode](https://img.shields.io/badge/LeetCode-500%2B%20Solved-FFA116?style=flat-square&logo=leetcode&logoColor=white)
+![Rating](https://img.shields.io/badge/LeetCode%20Rating-1750%2B-6366F1?style=flat-square)
+![CGPA](https://img.shields.io/badge/CGPA-8.65-0EA5E9?style=flat-square)
+![Open Source](https://img.shields.io/badge/Open%20Source-Contributor-22C55E?style=flat-square)
 
-**CGPA:** 8.65
+</div>
 
-## 🚀 About Me
+---
 
-- 💻 Interested in Full-Stack Development and Software Engineering.
-- 🤖 Exploring Artificial Intelligence, Machine Learning, and Generative AI.
-- 🔗 Enthusiastic about Blockchain and Web3 technologies.
-- 🧠 Practicing Data Structures and Algorithms using C++.
-- 🌱 Interested in Open Source Contributions and Hackathons.
-- 🚀 Passionate about building scalable applications and solving real-world problems.
+### 01 · About
 
-## 🛠️ Technical Skills
+I'm a Computer Science and Engineering undergraduate at **Chennai Institute of Technology**, Chennai, passionate about software development, artificial intelligence, and emerging technologies. I enjoy exploring new technologies, solving challenging problems, and building innovative solutions that address real-world challenges.
 
-- **Programming Languages:** C++, JavaScript, Python, SQL
-- **Frontend:** React.js, Next.js, HTML, CSS, Tailwind CSS
-- **Backend:** Node.js, Express.js, Flask, REST APIs
-- **Databases:** PostgreSQL, MongoDB, MySQL, SQLite, Supabase
-- **AI/ML:** Machine Learning, LLMs, RAG, AI Agents, NLP
-- **Blockchain:** Solidity, Ethereum, Tezos, Smart Contracts
-- **Tools:** Git, GitHub, VS Code, Postman, Docker
+- 💻 Interested in Full-Stack Development and Software Engineering
+- 🤖 Exploring Artificial Intelligence, Machine Learning, and Generative AI
+- 🔗 Enthusiastic about Blockchain and Web3 technologies
+- 🧠 Practicing Data Structures and Algorithms using C++
+- 🌱 Interested in Open Source Contributions and Hackathons
+- 🚀 Passionate about building scalable applications and solving real-world problems
 
-## 🏆 Achievements
+---
 
-- 💻 Solved **470+ problems** on LeetCode
-- ⭐ LeetCode Rating: **1750+**
+### 02 · Education
 
-## 📚 Currently Exploring
+| Degree | Institution | CGPA |
+|:--|:--|:--:|
+| **B.E. Computer Science and Engineering** | Chennai Institute of Technology, Chennai | **8.65** |
+
+---
+
+### 03 · Technical Skills
+
+| Area | Technologies |
+|:--|:--|
+| **Languages** | C++ · JavaScript · Python · SQL |
+| **Frontend** | React.js · Next.js · HTML · CSS · Tailwind CSS |
+| **Backend** | Node.js · Express.js · Flask · REST APIs |
+| **Databases** | PostgreSQL · MongoDB · MySQL · SQLite · Supabase |
+| **AI / ML** | Machine Learning · LLMs · RAG · AI Agents · NLP |
+| **Blockchain** | Solidity · Ethereum · Tezos · Smart Contracts |
+| **Tools** | Git · GitHub · VS Code · Postman · Docker |
+
+---
+
+### 04 · Achievements
+
+| Metric | Value |
+|:--|:--|
+| 💻 LeetCode problems solved | **500+** |
+| ⭐ LeetCode contest rating | **1750+** |
+
+---
+
+### 05 · Currently Exploring
 
 - Advanced Machine Learning
 - AI Agents and Multi-Agent Systems
@@ -46,8 +70,14 @@ Chennai Institute of Technology, Chennai
 - Scalable Backend Architecture
 - Blockchain and Web3 Development
 
-## 🤝 Let's Connect
+---
+
+### 06 · Let's Connect
 
 Always open to learning, collaborating on interesting projects, contributing to open source, and connecting with developers.
 
+<div align="center">
+
 **Building, Learning, and Innovating.** 🚀
+
+</div>
