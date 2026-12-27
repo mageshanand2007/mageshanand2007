@@ -5,7 +5,7 @@
   </defs>
   <rect x="1" y="1" width="1278" height="153" rx="20" fill="url(#bg)" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-<text x="30.0" y="50.0" font-size="20" fill="#22D3EE" font-weight="700" letter-spacing="2" text-anchor="start">08 // LET'S CONNECT</text>
+<text x="30.0" y="50.0" font-size="20" fill="#22D3EE" font-weight="700" letter-spacing="2" text-anchor="start">07 // LET'S CONNECT</text>
 <rect x="30" y="62" width="64" height="3" rx="1.5" fill="#22D3EE"/>
 <text x="30.0" y="111.0" font-size="22" fill="#9FB8D6" text-anchor="start">Always open to learning, collaborating on interesting projects, contributing to open source, and connecting with developers.</text>
   </g>

@@ -78,128 +78,131 @@ def text(x, y, s, size, fill=ICE, bold=False, anchor="start", ls=None):
             f'text-anchor="{anchor}">{esc(s)}</text>')
 
 
-# ---------------------------------------------------------------- blockchain visual
-# Interconnected floating glass blocks in isometric 3D, with glowing network nodes and
-# data particles travelling along the links. Geometry is projected here; motion is SMIL only.
-VIS_U = 44                                   # px per block unit
-BLOCKS = [(0, 0, 0), (1, 0, 0), (1, 0, 1), (2, 0, 1), (2, 1, 1), (0, 1, 0)]
-LINKS = [(0, 1), (1, 2), (2, 3), (3, 4), (0, 5)]
-FACE_STYLE = {"top": ("#22D3EE", 0.46), "right": ("#1D4ED8", 0.42), "front": ("#0E7490", 0.38)}
+# ---------------------------------------------------------------- blockchain network visual
+# One large glowing electric-blue cube at the centre, smaller glass cubes around it, thin
+# network links with a flowing dash, and golden nodes at selected link points.
+# Geometry is projected here (isometric, three visible faces per cube); motion is SMIL only.
+NET_U = 62
+NET_CENTRE = 200
+CUBES = [
+    (0.0, 0.0, 0.0, 1.0),                       # 0: the large central cube
+    (-2.1, 0.2, -0.5, 0.42), (1.9, -0.4, 0.6, 0.42), (0.3, -1.9, -1.0, 0.36),
+    (-0.6, 1.9, 1.0, 0.36), (2.2, 1.0, -1.1, 0.30), (-2.0, -1.0, 1.4, 0.30),
+]
+NET_LINKS = [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 3), (2, 5)]
+GOLD_LINKS = {0, 2, 4, 6}                       # indices into NET_LINKS that carry a gold node
+GOLD = "#FACC15"
 
 
-def _proj(x, y, z):
-    return ((x - z) * 0.8660 * VIS_U, ((x + z) * 0.5 - y) * VIS_U)
+def _net_proj(x, y, z):
+    return ((x - z) * 0.8660 * NET_U + NET_CENTRE, ((x + z) * 0.5 - y) * NET_U + NET_CENTRE)
 
 
-def _faces_of(b):
-    x, y, z = b
+def _cube_faces(c):
+    cx, cy, cz, sz = c
+    h = sz / 2
+    x0, x1, y0, y1, z0, z1 = cx - h, cx + h, cy - h, cy + h, cz - h, cz + h
     return {
-        "top": [(x, y + 1, z), (x + 1, y + 1, z), (x + 1, y + 1, z + 1), (x, y + 1, z + 1)],
-        "right": [(x + 1, y, z), (x + 1, y + 1, z), (x + 1, y + 1, z + 1), (x + 1, y, z + 1)],
-        "front": [(x, y, z + 1), (x + 1, y, z + 1), (x + 1, y + 1, z + 1), (x, y + 1, z + 1)],
+        "top": [(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)],
+        "right": [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)],
+        "front": [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
     }
 
 
-def _centre3(b):
-    return (b[0] + 0.5, b[1] + 0.5, b[2] + 0.5)
+_NET = {}
 
 
-_VIS = {}
+def _network_inner():
+    if "inner" in _NET:
+        return _NET["inner"]
+    centres = [_net_proj(c[0], c[1], c[2]) for c in CUBES]
+    lines, nodes, cubes = [], [], []
+    for n, (a, b) in enumerate(NET_LINKS):
+        (x1, y1), (x2, y2) = centres[a], centres[b]
+        lines.append(
+            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#67E8F9" '
+            f'stroke-opacity="0.5" stroke-width="1" stroke-dasharray="4 6">'
+            f'<animate attributeName="stroke-dashoffset" values="0;-20" dur="3s" repeatCount="indefinite"/></line>')
+        if n in GOLD_LINKS:
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            nodes.append(
+                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="3.2" fill="{GOLD}" filter="url(#ngl)">'
+                f'<animate attributeName="opacity" values="0.55;1;0.55" dur="3s" begin="{n * 0.4:.1f}s" '
+                f'repeatCount="indefinite"/></circle>')
 
-
-def _visual_inner():
-    """Blocks, links, nodes and particles in local 400x400 coordinates, centred."""
-    if "inner" in _VIS:
-        return _VIS["inner"]
-    pts = []
-    for b in BLOCKS:
-        for face in _faces_of(b).values():
-            pts += [_proj(*p) for p in face]
-    ox = 200 - (min(p[0] for p in pts) + max(p[0] for p in pts)) / 2
-    oy = 200 - (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2
-
-    def P(p3):
-        x, y = _proj(*p3)
-        return x + ox, y + oy
-
-    out_links, out_blocks, out_nodes = [], [], []
-    for n, (i, j) in enumerate(LINKS):
-        a, b = P(_centre3(BLOCKS[i])), P(_centre3(BLOCKS[j]))
-        out_links.append(
-            f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{CYAN}" '
-            f'stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="6 6">'
-            f'<animate attributeName="stroke-dashoffset" values="0;-24" dur="2.4s" repeatCount="indefinite"/></line>')
-        path = f"M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f}"
-        for k in range(2):
-            out_links.append(
-                f'<rect x="-2.5" y="-2.5" width="5" height="5" fill="{ICE}">'
-                f'<animateMotion dur="3.4s" begin="{k * 1.7 + n * 0.3:.1f}s" repeatCount="indefinite" path="{path}"/></rect>')
-
-    for b in sorted(BLOCKS, key=lambda q: q[0] + q[1] + q[2]):
+    for i in sorted(range(len(CUBES)), key=lambda k: sum(CUBES[k][:3])):
+        big = i == 0
+        if big:
+            fills = {"top": ("url(#nTop)", 0.94), "right": ("url(#nRight)", 0.92), "front": ("url(#nFront)", 0.9)}
+        else:
+            fills = {"top": ("#22D3EE", 0.5), "right": ("#1D4ED8", 0.45), "front": ("#0E7490", 0.4)}
+        faces = _cube_faces(CUBES[i])
+        parts = []
         for name in ("right", "front", "top"):
-            col, op = FACE_STYLE[name]
-            poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in (P(p) for p in _faces_of(b)[name]))
-            out_blocks.append(
-                f'<polygon points="{poly}" fill="{col}" fill-opacity="{op}" stroke="{ICE}" '
-                f'stroke-opacity="0.55" stroke-width="1.1" stroke-linejoin="round"/>')
-        t0, t1 = P(_faces_of(b)["top"][0]), P(_faces_of(b)["top"][1])
-        out_blocks.append(
-            f'<line x1="{t0[0]:.1f}" y1="{t0[1]:.1f}" x2="{t1[0]:.1f}" y2="{t1[1]:.1f}" '
-            f'stroke="{ICE}" stroke-opacity="0.85" stroke-width="1.6"/>')
+            poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in (_net_proj(*p) for p in faces[name]))
+            fill, op = fills[name]
+            parts.append(f'<polygon points="{poly}" fill="{fill}" fill-opacity="{op}" stroke="#E6FBFF" '
+                         f'stroke-opacity="0.6" stroke-width="1.1" stroke-linejoin="round"/>')
+        t0, t1 = _net_proj(*faces["top"][0]), _net_proj(*faces["top"][1])
+        parts.append(f'<line x1="{t0[0]:.1f}" y1="{t0[1]:.1f}" x2="{t1[0]:.1f}" y2="{t1[1]:.1f}" '
+                     f'stroke="#E6FBFF" stroke-opacity="0.9" stroke-width="1.4"/>')
+        bob = 3.5 if big else 2.5
+        dur = 6.0 if big else 5.0 + (i % 3) * 0.8
+        cubes.append(
+            f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -{bob};0 0" '
+            f'dur="{dur:.1f}s" repeatCount="indefinite"/>' + "\n".join(parts) + "</g>")
 
-    for n, b in enumerate(BLOCKS):
-        cx, cy = P((b[0] + 0.5, b[1] + 1, b[2] + 0.5))
-        r = 5.5
-        pts4 = f"{cx:.1f},{cy - r:.1f} {cx + r:.1f},{cy:.1f} {cx:.1f},{cy + r:.1f} {cx - r:.1f},{cy:.1f}"
-        out_nodes.append(
-            f'<polygon points="{pts4}" fill="{ICE}" filter="url(#vglow)">'
-            f'<animate attributeName="opacity" values="0.55;1;0.55" dur="3s" begin="{n * 0.5:.1f}s" repeatCount="indefinite"/></polygon>')
-
-    _VIS["inner"] = "\n".join(out_links) + "\n" + "\n".join(out_blocks) + "\n" + "\n".join(out_nodes)
-    return _VIS["inner"]
+    _NET["inner"] = "\n".join(lines) + "\n" + "\n".join(cubes) + "\n" + "\n".join(nodes)
+    return _NET["inner"]
 
 
 def visual_defs():
-    return ('<filter id="vglow" x="-60%" y="-60%" width="220%" height="220%">'
+    return ('<linearGradient id="nTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BAE6FD"/>'
+            '<stop offset="1" stop-color="#2563EB"/></linearGradient>'
+            '<linearGradient id="nRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/>'
+            '<stop offset="1" stop-color="#1E3A8A"/></linearGradient>'
+            '<linearGradient id="nFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/>'
+            '<stop offset="1" stop-color="#0C4A6E"/></linearGradient>'
+            '<filter id="ngl" x="-80%" y="-80%" width="260%" height="260%">'
             '<feGaussianBlur stdDeviation="3" result="b"/>'
+            '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            '<filter id="pglow" x="-150%" y="-150%" width="400%" height="400%">'
+            '<feGaussianBlur stdDeviation="1.6" result="b"/>'
             '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
 
 
 def visual_group(cx, cy, k):
-    """The block cluster centred at (cx, cy) on the page, scaled by k, with a gentle float."""
+    """The network centred at (cx, cy) on the page, scaled by k, with a gentle float."""
     tx, ty = cx - 200 * k, cy - 200 * k
     return (f'<g transform="translate({tx:.1f} {ty:.1f}) scale({k})">\n<g>'
-            '<animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" '
+            '<animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" '
             'keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" '
-            'dur="6s" repeatCount="indefinite"/>\n'
-            + _visual_inner() + '\n</g></g>')
+            'dur="7s" repeatCount="indefinite"/>\n'
+            + _network_inner() + '\n</g></g>')
 
 
 # ---------------------------------------------------------------- hero (animated)
 HERO_W, HERO_H = 1280, 440
-CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE = 1040, 215, 1.45
+CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE = 1050, 215, 1.0
 
 
 def avatar_particles(cx, cy, rnd):
-    """Small cyan and blue dots drifting around the avatar. Restricted to the left, top and
-    bottom so they never cross the name, which starts to the right of the avatar."""
+    """Small glowing cyan and blue particles circulating around the avatar, outside its ring.
+    Each runs a full circular path at its own radius, size and speed. Radii are kept below
+    the name's left edge, so the particles never cross the text."""
     out = []
-    for _ in range(16):
-        ang = rnd.uniform(0.45 * math.pi, 1.55 * math.pi)
-        rad = rnd.uniform(100, 128)
-        x, y = cx + rad * math.cos(ang), cy + rad * math.sin(ang)
-        r = rnd.uniform(1.2, 2.6)
-        col = rnd.choice([CYAN, SKY, BLUE])
-        dur = rnd.uniform(5, 9)
-        amp = rnd.uniform(4, 9)
-        dx = amp * rnd.choice([-1, 1])
-        op = rnd.uniform(0.5, 0.9)
+    for _ in range(9):
+        r = rnd.uniform(102, 112)
+        dur = rnd.uniform(6, 14)
+        ang = rnd.uniform(0, 360)
+        size = rnd.uniform(1.6, 3.4)
+        col = rnd.choice([CYAN, SKY, "#60A5FA"])
+        path = (f"M0,0 a{r:.1f},{r:.1f} 0 1,0 {2 * r:.1f},0 "
+                f"a{r:.1f},{r:.1f} 0 1,0 {-2 * r:.1f},0")
         out.append(
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{col}" opacity="{op:.2f}">'
-            f'<animate attributeName="cy" values="{y:.1f};{y - amp:.1f};{y:.1f}" dur="{dur:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="cx" values="{x:.1f};{x + dx:.1f};{x:.1f}" dur="{dur * 1.3:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="{op:.2f};{op * 0.3:.2f};{op:.2f}" dur="{dur * 0.7:.1f}s" repeatCount="indefinite"/>'
-            '</circle>')
+            f'<g transform="rotate({ang:.0f} {cx} {cy})">'
+            f'<circle cx="{cx - r:.1f}" cy="{cy}" r="{size:.1f}" fill="{col}" opacity="0.85" filter="url(#pglow)">'
+            f'<animateMotion dur="{dur:.1f}s" repeatCount="indefinite" path="{path}"/></circle></g>')
     return "\n    ".join(out)
 
 
@@ -429,7 +432,7 @@ SKILLS = [
 
 def experience():
     c = Card(640)
-    c.header("01 // EXPERIENCE & LEADERSHIP")
+    c.header("02 // EXPERIENCE & LEADERSHIP")
     c.p.append(text(PAD, c.y + TITLE, "Annexra Private Limited", TITLE, ICE, bold=True))
     c.y += round(TITLE * 1.5)
     c.badge("Backend Developer Intern")
@@ -438,18 +441,9 @@ def experience():
     return c, "Experience and leadership"
 
 
-def achievements():
-    c = Card(640)
-    c.header("02 // ACHIEVEMENTS")
-    c.stats([("2×", "National Hackathon Finalist"),
-             ("500+", "LeetCode problems solved"),
-             ("1750+", "LeetCode contest rating")])
-    return c, "Achievements"
-
-
 def education():
     c = Card(640)
-    c.header("03 // EDUCATION")
+    c.header("04 // EDUCATION")
     c.para("B.E. Computer Science and Engineering", TITLE, ICE, gap=6, bold=True)
     c.para("Chennai Institute of Technology, Chennai", BODY, MUTED, gap=12)
     c.chips(["CGPA: 8.75"], bold=True)
@@ -458,7 +452,7 @@ def education():
 
 def exploring():
     c = Card(640)
-    c.header("04 // CURRENTLY EXPLORING")
+    c.header("03 // CURRENTLY EXPLORING")
     c.bullets([
         "Advanced Machine Learning",
         "AI Agents and Multi-Agent Systems",
@@ -470,28 +464,9 @@ def exploring():
     return c, "Currently exploring"
 
 
-def projects():
-    c = Card(640)
-    c.header("05 // FEATURED PROJECTS")
-    c.item("SecondbrainAgent",
-           "AI-powered GitLab code scanner that finds TODOs, FIXMEs and HACKs, ranks them with a "
-           "Groq LLM and visualizes technical debt on a dashboard.",
-           ["Groq", "AI", "HTML"], gap=PROJECT_GAP)
-    c.item("Bit-Coin-Price-Prediction",
-           "Machine learning model that forecasts Bitcoin prices using feature engineering, "
-           "Ridge Regression and interactive charts.",
-           ["Python", "Machine Learning"], gap=PROJECT_GAP)
-    c.item("Paytrack",
-           "Smart invoice and UPI payment manager for freelancers and small businesses, with revenue "
-           "and outstanding-balance tracking.",
-           ["JavaScript", "Fintech"], gap=PROJECT_GAP)
-    c.item("Blockchain-voting-system", "Blockchain-based voting system.", ["HTML", "Blockchain"], gap=PROJECT_GAP)
-    return c, "Featured projects"
-
-
 def about():
     c = Card(640)
-    c.header("06 // ABOUT")
+    c.header("05 // ABOUT")
     c.bullets([
         "CSE undergraduate at Chennai Institute of Technology",
         "Backend development and software engineering",
@@ -506,7 +481,7 @@ def about():
 
 def skills():
     c = Card(1280)
-    c.header("07 // TECHNICAL SKILLS")
+    c.header("06 // TECHNICAL SKILLS")
     for group, items in SKILLS:
         c.p.append(text(PAD, c.y + SMALL + 4, group.upper(), SMALL, CYAN, bold=True, ls=1.5))
         c.y += SMALL + 14
@@ -516,7 +491,7 @@ def skills():
 
 def connect():
     c = Card(1280)
-    c.header("08 // LET'S CONNECT")
+    c.header("07 // LET'S CONNECT")
     c.para("Always open to learning, collaborating on interesting projects, contributing to open "
            "source, and connecting with developers.", BODY, MUTED)
     return c, "Let's connect"
@@ -526,10 +501,8 @@ PROJECT_GAP = 14  # spacing between project entries; tuned so both README column
 
 CARDS = {
     "card-experience": experience,
-    "card-achievements": achievements,
     "card-education": education,
     "card-exploring": exploring,
-    "card-projects": projects,
     "card-about": about,
     "card-skills": skills,
     "card-connect": connect,
@@ -540,11 +513,11 @@ def main():
     with open(os.path.join(ASSETS, "hero.svg"), "w", encoding="utf-8") as fh:
         fh.write(hero())
     print("hero.svg written")
-    with open(os.path.join(ASSETS, "blockchain-visual.svg"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(ASSETS, "blockchain-network.svg"), "w", encoding="utf-8") as fh:
         fh.write('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-                 'viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Blockchain visual">'
+                 'viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Blockchain network">'
                  '<defs>' + visual_defs() + '</defs>\n' + visual_group(200, 200, 1.0) + '\n</svg>\n')
-    print("blockchain-visual.svg written")
+    print("blockchain-network.svg written")
     for name, fn in CARDS.items():
         card, aria = fn()
         with open(os.path.join(ASSETS, f"{name}.svg"), "w", encoding="utf-8") as fh:
