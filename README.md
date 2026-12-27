@@ -12,12 +12,12 @@
   <tr>
     <td width="50%" valign="top">
       <img src="assets/card-experience.svg" alt="01 Experience and leadership" width="100%"><br><br>
-      <img src="assets/card-projects.svg" alt="02 Featured projects" width="100%">
+      <img src="assets/card-achievements.svg" alt="02 Achievements" width="100%"><br><br>
+      <img src="assets/card-education.svg" alt="03 Education" width="100%"><br><br>
+      <img src="assets/card-exploring.svg" alt="04 Currently exploring" width="100%">
     </td>
     <td width="50%" valign="top">
-      <img src="assets/card-achievements.svg" alt="03 Achievements" width="100%"><br><br>
-      <img src="assets/card-education.svg" alt="04 Education" width="100%"><br><br>
-      <img src="assets/card-exploring.svg" alt="05 Currently exploring" width="100%"><br><br>
+      <img src="assets/card-projects.svg" alt="05 Featured projects" width="100%"><br><br>
       <img src="assets/card-about.svg" alt="06 About" width="100%">
     </td>
   </tr>
