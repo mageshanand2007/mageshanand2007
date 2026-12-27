@@ -10,8 +10,6 @@
 
 ![Technical skills](assets/skills.svg)
 
-<img src="https://skillicons.dev/icons?i=cpp,java,js,python,solidity,react,html,css,tailwind,vite,nodejs,express,postgresql,supabase,firebase,mongodb,sqlite,git,github,vscode,postman,npm,pnpm&theme=dark&perline=12" alt="Technology icons" width="100%">
-
 ![Education](assets/education.svg)
 
 ![Currently exploring](assets/exploring.svg)

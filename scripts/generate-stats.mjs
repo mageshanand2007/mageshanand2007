@@ -25,7 +25,7 @@ const API_HEADERS = {
 };
 
 // Card heights must match the backgrounds made by scripts/build_assets.py
-const CARD_H = { profile: 420, streak: 250, langs: 480, contrib: 260 };
+const CARD_H = { profile: 420, streak: 260, langs: 500, contrib: 260 };
 
 const W = 850;
 const PAD = 40;
@@ -140,7 +140,7 @@ function t(x, y, s, { size = 26, fill = TEXT, bold = false, anchor = "start", ls
 }
 
 function label(s) {
-  return t(PAD, PAD + 24, s.toUpperCase(), { size: 24, fill: ACCENT, bold: true, ls: 3 });
+  return t(PAD, PAD + 30, s.toUpperCase(), { size: 30, fill: ACCENT, bold: true, ls: 3 });
 }
 
 function writeCard(name, body, H, label_) {
@@ -152,8 +152,8 @@ function writeCard(name, body, H, label_) {
 function tile(x, y, w, h, value, caption) {
   return [
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#021417" fill-opacity="0.55" stroke="${ACCENT}" stroke-opacity="0.35" stroke-width="1.5"/>`,
-    t(x + w / 2, y + 62, value, { size: 56, fill: ACCENT, bold: true, anchor: "middle" }),
-    t(x + w / 2, y + 100, caption, { size: 24, fill: TEXT, anchor: "middle" }),
+    t(x + w / 2, y + 60, value, { size: 64, fill: ACCENT, bold: true, anchor: "middle" }),
+    t(x + w / 2, y + 104, caption, { size: 28, fill: TEXT, anchor: "middle" }),
   ].join("\n");
 }
 
@@ -161,7 +161,7 @@ function tile(x, y, w, h, value, caption) {
 function profileCard({ followers, publicRepos, stars, contributions }) {
   const body = [
     label("GitHub Statistics"),
-    t(PAD, 104, `@${LOGIN}`, { size: 26, fill: MUTED }),
+    t(PAD, 106, `@${LOGIN}`, { size: 30, fill: MUTED }),
     tile(PAD, 140, 375, 120, String(publicRepos), "Public repositories"),
     tile(PAD + 395, 140, 375, 120, String(followers), "Followers"),
     tile(PAD, 280, 375, 120, String(stars), "Stars earned"),
@@ -172,9 +172,9 @@ function profileCard({ followers, publicRepos, stars, contributions }) {
 
 function streakCard({ current, longest, total }) {
   const cols = [
-    [String(current), "Current streak (days)"],
-    [String(longest), "Longest streak (days)"],
-    [total == null ? "-" : total.toLocaleString("en-US"), "Contributions, last year"],
+    [String(current), ["Current", "streak (days)"]],
+    [String(longest), ["Longest", "streak (days)"]],
+    [total == null ? "-" : total.toLocaleString("en-US"), ["Contributions", "last year"]],
   ];
   const colW = (W - 2 * PAD) / 3;
   const body = [
@@ -182,8 +182,9 @@ function streakCard({ current, longest, total }) {
     ...cols.map(([v, c], i) => {
       const cx = PAD + colW * i + colW / 2;
       return [
-        t(cx, 150, v, { size: 60, fill: ACCENT, bold: true, anchor: "middle" }),
-        t(cx, 196, c, { size: 22, fill: TEXT, anchor: "middle" }),
+        t(cx, 150, v, { size: 64, fill: ACCENT, bold: true, anchor: "middle" }),
+        t(cx, 196, c[0], { size: 28, fill: TEXT, anchor: "middle" }),
+        t(cx, 232, c[1], { size: 28, fill: TEXT, anchor: "middle" }),
       ].join("\n");
     }),
   ].join("\n");
@@ -196,12 +197,12 @@ function langsCard(langs) {
   const rows = top.map(([name, bytes], i) => {
     const pct = (bytes / total) * 100;
     const color = LANG_COLORS[name] || FALLBACK_COLORS[i % FALLBACK_COLORS.length];
-    const y = 130 + i * 58;
+    const y = 130 + i * 62;
     const barW = Math.max(6, ((W - 2 * PAD) * pct) / 100);
     return [
       `<circle cx="${PAD + 8}" cy="${y - 9}" r="8" fill="${color}"/>`,
-      t(PAD + 30, y, name, { size: 26, fill: TEXT, bold: true }),
-      t(W - PAD, y, `${pct.toFixed(1)}%`, { size: 24, fill: MUTED, anchor: "end" }),
+      t(PAD + 30, y, name, { size: 30, fill: TEXT, bold: true }),
+      t(W - PAD, y, `${pct.toFixed(1)}%`, { size: 28, fill: MUTED, anchor: "end" }),
       `<rect x="${PAD}" y="${y + 16}" width="${W - 2 * PAD}" height="12" rx="6" fill="#0B3B3B" fill-opacity="0.9"/>`,
       `<rect x="${PAD}" y="${y + 16}" width="${barW.toFixed(1)}" height="12" rx="6" fill="${color}"/>`,
     ].join("\n");
@@ -227,9 +228,9 @@ function contribCard(days) {
     return `<rect x="${(x0 + col * (cell + gap)).toFixed(1)}" y="${y0 + row * (cell + gap)}" width="${cell}" height="${cell}" rx="2" fill="${LEVEL_COLORS[d.level]}"/>`;
   });
   const legend = [
-    t(x0, 232, "Less", { size: 22, fill: MUTED }),
+    t(x0, 236, "Less", { size: 26, fill: MUTED }),
     ...LEVEL_COLORS.map((c, i) => `<rect x="${x0 + 62 + i * 24}" y="218" width="18" height="18" rx="3" fill="${c}"/>`),
-    t(x0 + 62 + 5 * 24 + 8, 232, "More", { size: 22, fill: MUTED }),
+    t(x0 + 62 + 5 * 24 + 8, 236, "More", { size: 26, fill: MUTED }),
   ].join("\n");
   const body = [label("Contribution Graph"), ...rects, legend].join("\n");
   writeCard("stats-contrib", body, CARD_H.contrib, "GitHub contribution graph for the last year");

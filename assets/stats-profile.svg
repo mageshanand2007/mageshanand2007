@@ -12,19 +12,19 @@
   </g>
   <rect x="1" y="1" width="848" height="418" rx="22" fill="none" stroke="url(#edge-stats-profile)" stroke-opacity="0.7" stroke-width="2"/>
   <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
-<text x="40" y="64" font-size="24" fill="#2EE6C5" font-weight="700" letter-spacing="3" text-anchor="start">GITHUB STATISTICS</text>
+<text x="40" y="70" font-size="30" fill="#2EE6C5" font-weight="700" letter-spacing="3" text-anchor="start">GITHUB STATISTICS</text>
 <text x="40" y="104" font-size="26" fill="#A9E8DC" text-anchor="start">@mageshanand2007</text>
 <rect x="40" y="140" width="375" height="120" rx="16" fill="#021417" fill-opacity="0.55" stroke="#2EE6C5" stroke-opacity="0.35" stroke-width="1.5"/>
-<text x="227.5" y="202" font-size="56" fill="#2EE6C5" font-weight="700" text-anchor="middle">18</text>
-<text x="227.5" y="240" font-size="24" fill="#F0FFFB" text-anchor="middle">Public repositories</text>
+<text x="227.5" y="200" font-size="64" fill="#2EE6C5" font-weight="700" text-anchor="middle">18</text>
+<text x="227.5" y="244" font-size="28" fill="#F0FFFB" text-anchor="middle">Public repositories</text>
 <rect x="435" y="140" width="375" height="120" rx="16" fill="#021417" fill-opacity="0.55" stroke="#2EE6C5" stroke-opacity="0.35" stroke-width="1.5"/>
-<text x="622.5" y="202" font-size="56" fill="#2EE6C5" font-weight="700" text-anchor="middle">1</text>
-<text x="622.5" y="240" font-size="24" fill="#F0FFFB" text-anchor="middle">Followers</text>
+<text x="622.5" y="200" font-size="64" fill="#2EE6C5" font-weight="700" text-anchor="middle">1</text>
+<text x="622.5" y="244" font-size="28" fill="#F0FFFB" text-anchor="middle">Followers</text>
 <rect x="40" y="280" width="375" height="120" rx="16" fill="#021417" fill-opacity="0.55" stroke="#2EE6C5" stroke-opacity="0.35" stroke-width="1.5"/>
-<text x="227.5" y="342" font-size="56" fill="#2EE6C5" font-weight="700" text-anchor="middle">22</text>
-<text x="227.5" y="380" font-size="24" fill="#F0FFFB" text-anchor="middle">Stars earned</text>
+<text x="227.5" y="340" font-size="64" fill="#2EE6C5" font-weight="700" text-anchor="middle">22</text>
+<text x="227.5" y="384" font-size="28" fill="#F0FFFB" text-anchor="middle">Stars earned</text>
 <rect x="435" y="280" width="375" height="120" rx="16" fill="#021417" fill-opacity="0.55" stroke="#2EE6C5" stroke-opacity="0.35" stroke-width="1.5"/>
-<text x="622.5" y="342" font-size="56" fill="#2EE6C5" font-weight="700" text-anchor="middle">126</text>
-<text x="622.5" y="380" font-size="24" fill="#F0FFFB" text-anchor="middle">Contributions, last year</text>
+<text x="622.5" y="340" font-size="64" fill="#2EE6C5" font-weight="700" text-anchor="middle">126</text>
+<text x="622.5" y="384" font-size="28" fill="#F0FFFB" text-anchor="middle">Contributions, last year</text>
   </g>
 </svg>
