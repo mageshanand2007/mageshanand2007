@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 697" width="1280" height="697" role="img" aria-label="Technical skills">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071A33"/><stop offset="1" stop-color="#060F24"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1278" height="695" rx="20" fill="url(#bg)" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<text x="30.0" y="50.0" font-size="20" fill="#22D3EE" font-weight="700" letter-spacing="2" text-anchor="start">03 // TECHNICAL SKILLS</text>
+<rect x="30" y="62" width="64" height="3" rx="1.5" fill="#22D3EE"/>
+<text x="30.0" y="111.0" font-size="18" fill="#22D3EE" font-weight="700" letter-spacing="1.5" text-anchor="start">LANGUAGES</text>
+<rect x="30.0" y="121" width="59.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="59.5" y="144.5" font-size="18" fill="#E6FBFF" text-anchor="middle">C++</text>
+<rect x="99.0" y="121" width="57.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="127.5" y="144.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Java</text>
+<rect x="166.0" y="121" width="102.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="217.0" y="144.5" font-size="18" fill="#E6FBFF" text-anchor="middle">JavaScript</text>
+<rect x="278.0" y="121" width="80.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="318.0" y="144.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Python</text>
+<rect x="368.0" y="121" width="56.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="396.0" y="144.5" font-size="18" fill="#E6FBFF" text-anchor="middle">SQL</text>
+<rect x="434.0" y="121" width="83.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="475.5" y="144.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Solidity</text>
+<text x="30.0" y="195.0" font-size="18" fill="#22D3EE" font-weight="700" letter-spacing="1.5" text-anchor="start">FRONTEND</text>
+<rect x="30.0" y="205" width="83.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="71.5" y="228.5" font-size="18" fill="#E6FBFF" text-anchor="middle">React.js</text>
+<rect x="123.0" y="205" width="80.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="163.0" y="228.5" font-size="18" fill="#E6FBFF" text-anchor="middle">HTML5</text>
+<rect x="213.0" y="205" width="65.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="245.5" y="228.5" font-size="18" fill="#E6FBFF" text-anchor="middle">CSS3</text>
+<rect x="288.0" y="205" width="124.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="350.0" y="228.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Tailwind CSS</text>
+<rect x="422.0" y="205" width="54.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="449.0" y="228.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Vite</text>
+<text x="30.0" y="279.0" font-size="18" fill="#22D3EE" font-weight="700" letter-spacing="1.5" text-anchor="start">BACKEND</text>
+<rect x="30.0" y="289" width="84.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="72.0" y="312.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Node.js</text>
+<rect x="124.0" y="289" width="99.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="173.5" y="312.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Express.js</text>
+<rect x="233.0" y="289" width="63.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="264.5" y="312.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Flask</text>
+<rect x="306.0" y="289" width="103.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="357.5" y="312.5" font-size="18" fill="#E6FBFF" text-anchor="middle">REST APIs</text>
+<text x="30.0" y="363.0" font-size="18" fill="#22D3EE" font-weight="700" letter-spacing="1.5" text-anchor="start">DATABASES</text>
+<rect x="30.0" y="373" width="117.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="88.5" y="396.5" font-size="18" fill="#E6FBFF" text-anchor="middle">PostgreSQL</text>
+<rect x="157.0" y="373" width="101.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="207.5" y="396.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Supabase</text>
+<rect x="268.0" y="373" width="89.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="312.5" y="396.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Firebase</text>
+<rect x="367.0" y="373" width="106.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="420.0" y="396.5" font-size="18" fill="#E6FBFF" text-anchor="middle">MongoDB</text>
+<rect x="483.0" y="373" width="75.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="520.5" y="396.5" font-size="18" fill="#E6FBFF" text-anchor="middle">SQLite</text>
+<text x="30.0" y="447.0" font-size="18" fill="#22D3EE" font-weight="700" letter-spacing="1.5" text-anchor="start">AI/ML</text>
+<rect x="30.0" y="457" width="85.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="72.5" y="480.5" font-size="18" fill="#E6FBFF" text-anchor="middle">OpenAI</text>
+<rect x="125.0" y="457" width="142.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="196.0" y="480.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Google Gemini</text>
+<rect x="277.0" y="457" width="64.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="309.0" y="480.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Groq</text>
+<rect x="351.0" y="457" width="161.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="431.5" y="480.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Anthropic Claude</text>
+<rect x="522.0" y="457" width="162.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="603.0" y="480.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Machine Learning</text>
+<rect x="694.0" y="457" width="64.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="726.0" y="480.5" font-size="18" fill="#E6FBFF" text-anchor="middle">LLMs</text>
+<rect x="768.0" y="457" width="102.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="819.0" y="480.5" font-size="18" fill="#E6FBFF" text-anchor="middle">AI Agents</text>
+<text x="30.0" y="531.0" font-size="18" fill="#22D3EE" font-weight="700" letter-spacing="1.5" text-anchor="start">BLOCKCHAIN</text>
+<rect x="30.0" y="541" width="83.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="71.5" y="564.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Solidity</text>
+<rect x="123.0" y="541" width="99.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="172.5" y="564.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Ethereum</text>
+<rect x="232.0" y="541" width="69.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="266.5" y="564.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Tezos</text>
+<rect x="311.0" y="541" width="151.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="386.5" y="564.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Smart Contracts</text>
+<text x="30.0" y="615.0" font-size="18" fill="#22D3EE" font-weight="700" letter-spacing="1.5" text-anchor="start">TOOLS</text>
+<rect x="30.0" y="625" width="46.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="53.0" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Git</text>
+<rect x="86.0" y="625" width="80.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="126.0" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">GitHub</text>
+<rect x="176.0" y="625" width="92.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="222.0" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">VS Code</text>
+<rect x="278.0" y="625" width="94.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="325.0" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Postman</text>
+<rect x="382.0" y="625" width="80.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="422.0" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Docker</text>
+<rect x="472.0" y="625" width="61.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="502.5" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">npm</text>
+<rect x="543.0" y="625" width="72.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="579.0" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">pnpm</text>
+<rect x="625.0" y="625" width="80.0" height="34" rx="17.0" fill="#0C2440" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="665.0" y="648.5" font-size="18" fill="#E6FBFF" text-anchor="middle">Render</text>
+  </g>
+</svg>

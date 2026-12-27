@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 361" width="640" height="361" role="img" aria-label="Currently exploring">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071A33"/><stop offset="1" stop-color="#060F24"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="638" height="359" rx="20" fill="url(#bg)" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<text x="30.0" y="50.0" font-size="20" fill="#22D3EE" font-weight="700" letter-spacing="2" text-anchor="start">07 // CURRENTLY EXPLORING</text>
+<rect x="30" y="62" width="64" height="3" rx="1.5" fill="#22D3EE"/>
+<circle cx="37" cy="102.6" r="5" fill="#22D3EE"/>
+<text x="58.0" y="111.0" font-size="22" fill="#E6FBFF" text-anchor="start">Advanced Machine Learning</text>
+<circle cx="37" cy="144.6" r="5" fill="#22D3EE"/>
+<text x="58.0" y="153.0" font-size="22" fill="#E6FBFF" text-anchor="start">AI Agents and Multi-Agent Systems</text>
+<circle cx="37" cy="186.6" r="5" fill="#22D3EE"/>
+<text x="58.0" y="195.0" font-size="22" fill="#E6FBFF" text-anchor="start">Retrieval-Augmented Generation (RAG)</text>
+<circle cx="37" cy="228.6" r="5" fill="#22D3EE"/>
+<text x="58.0" y="237.0" font-size="22" fill="#E6FBFF" text-anchor="start">Advanced Data Structures and Algorithms</text>
+<circle cx="37" cy="270.6" r="5" fill="#22D3EE"/>
+<text x="58.0" y="279.0" font-size="22" fill="#E6FBFF" text-anchor="start">Scalable Backend Architecture</text>
+<circle cx="37" cy="312.6" r="5" fill="#22D3EE"/>
+<text x="58.0" y="321.0" font-size="22" fill="#E6FBFF" text-anchor="start">Blockchain and Web3 Development</text>
+  </g>
+</svg>
