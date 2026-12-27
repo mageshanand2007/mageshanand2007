@@ -1,83 +1,37 @@
 <div align="center">
 
-# Magesh Anand U
+<img src="assets/github-banner.png" alt="Magesh Anand U: Full-Stack Developer | AI/ML Enthusiast | Blockchain Explorer" width="100%">
 
-**Computer Science Undergraduate · Full-Stack Developer · AI/ML Enthusiast · Blockchain Explorer**
+![Introduction](assets/intro.svg)
 
-<sub>Building scalable applications and solving real-world problems, one commit at a time.</sub>
+![Achievements](assets/achievements.svg)
 
-<br/>
+![About](assets/about.svg)
 
-![LeetCode](https://img.shields.io/badge/LeetCode-500%2B%20Solved-FFA116?style=flat-square&logo=leetcode&logoColor=white)
-![Rating](https://img.shields.io/badge/LeetCode%20Rating-1750%2B-6366F1?style=flat-square)
-![CGPA](https://img.shields.io/badge/CGPA-8.65-0EA5E9?style=flat-square)
-![Open Source](https://img.shields.io/badge/Open%20Source-Contributor-22C55E?style=flat-square)
+![Technical skills](assets/skills.svg)
 
-</div>
+<img src="https://skillicons.dev/icons?i=cpp,java,js,python,solidity,react,html,css,tailwind,vite,nodejs,express,postgresql,supabase,firebase,mongodb,sqlite,git,github,vscode,postman,npm,pnpm&theme=dark&perline=12" alt="Technology icons" width="100%">
 
----
+![Education](assets/education.svg)
 
-### 01 · About
+![Currently exploring](assets/exploring.svg)
 
-I'm a Computer Science and Engineering undergraduate at **Chennai Institute of Technology**, Chennai, passionate about software development, artificial intelligence, and emerging technologies. I enjoy exploring new technologies, solving challenging problems, and building innovative solutions that address real-world challenges.
+![GitHub statistics](assets/stats-profile.svg)
 
-- 💻 Interested in Full-Stack Development and Software Engineering
-- 🤖 Exploring Artificial Intelligence, Machine Learning, and Generative AI
-- 🔗 Enthusiastic about Blockchain and Web3 technologies
-- 🧠 Practicing Data Structures and Algorithms using C++
-- 🌱 Interested in Open Source Contributions and Hackathons
-- 🚀 Passionate about building scalable applications and solving real-world problems
+![Contribution streak](assets/stats-streak.svg)
 
----
+![Top languages](assets/stats-langs.svg)
 
-### 02 · Education
+![Contribution graph](assets/stats-contrib.svg)
 
-| Degree | Institution | CGPA |
-|:--|:--|:--:|
-| **B.E. Computer Science and Engineering** | Chennai Institute of Technology, Chennai | **8.65** |
+![Let's connect](assets/connect.svg)
 
----
+[![GitHub](https://img.shields.io/badge/GitHub-mageshanand2007-0F172A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mageshanand2007)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Magesh%20Anand%20U-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/magesh-anand-u-b27baa383)
+[![LeetCode](https://img.shields.io/badge/LeetCode-mageshanand__u-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/mageshanand_u/)
 
-### 03 · Technical Skills
+<br>
 
-| Area | Technologies |
-|:--|:--|
-| **Languages** | C++ · JavaScript · Python · SQL |
-| **Frontend** | React.js · Next.js · HTML · CSS · Tailwind CSS |
-| **Backend** | Node.js · Express.js · Flask · REST APIs |
-| **Databases** | PostgreSQL · MongoDB · MySQL · SQLite · Supabase |
-| **AI / ML** | Machine Learning · LLMs · RAG · AI Agents · NLP |
-| **Blockchain** | Solidity · Ethereum · Tezos · Smart Contracts |
-| **Tools** | Git · GitHub · VS Code · Postman · Docker |
-
----
-
-### 04 · Achievements
-
-| Metric | Value |
-|:--|:--|
-| 💻 LeetCode problems solved | **500+** |
-| ⭐ LeetCode contest rating | **1750+** |
-
----
-
-### 05 · Currently Exploring
-
-- Advanced Machine Learning
-- AI Agents and Multi-Agent Systems
-- Retrieval-Augmented Generation (RAG)
-- Advanced Data Structures and Algorithms
-- Scalable Backend Architecture
-- Blockchain and Web3 Development
-
----
-
-### 06 · Let's Connect
-
-Always open to learning, collaborating on interesting projects, contributing to open source, and connecting with developers.
-
-<div align="center">
-
-**Building, Learning, and Innovating.** 🚀
+![Footer](assets/footer.svg)
 
 </div>
