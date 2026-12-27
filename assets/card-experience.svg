@@ -1,21 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 386" width="640" height="386" role="img" aria-label="Experience and leadership">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 312" width="640" height="312" role="img" aria-label="Experience and leadership">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071A33"/><stop offset="1" stop-color="#060F24"/></linearGradient>
     <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
   </defs>
-  <rect x="1" y="1" width="638" height="384" rx="20" fill="url(#bg)" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="1" y="1" width="638" height="310" rx="20" fill="url(#bg)" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="1.5"/>
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
 <text x="30.0" y="50.0" font-size="20" fill="#22D3EE" font-weight="700" letter-spacing="2" text-anchor="start">01 // EXPERIENCE &amp; LEADERSHIP</text>
 <rect x="30" y="62" width="64" height="3" rx="1.5" fill="#22D3EE"/>
 <text x="30.0" y="115.0" font-size="26" fill="#E6FBFF" font-weight="700" text-anchor="start">Annexra Private Limited</text>
 <rect x="30" y="128" width="250.0" height="32" rx="16.0" fill="#22D3EE"/>
 <text x="155.0" y="150.5" font-size="18" fill="#040A1C" font-weight="700" text-anchor="middle">Backend Developer Intern</text>
-<text x="30.0" y="197.0" font-size="21" fill="#9FB8D6" text-anchor="start">4 Months (August 2026 – November 2026)</text>
+<text x="30.0" y="197.0" font-size="21" fill="#9FB8D6" text-anchor="start">August 2026 – November 2026 (4 months)</text>
 <circle cx="37" cy="231.6" r="5" fill="#22D3EE"/>
 <text x="58.0" y="240.0" font-size="22" fill="#E6FBFF" text-anchor="start">Worked on backend development and software</text>
-<text x="58.0" y="272.0" font-size="22" fill="#E6FBFF" text-anchor="start">engineering tasks.</text>
-<circle cx="37" cy="305.6" r="5" fill="#22D3EE"/>
-<text x="58.0" y="314.0" font-size="22" fill="#E6FBFF" text-anchor="start">Contributed to projects including Banya, Dr. Praveena</text>
-<text x="58.0" y="346.0" font-size="22" fill="#E6FBFF" text-anchor="start">Thalluru's Portfolio and Rental Space.</text>
+<text x="58.0" y="272.0" font-size="22" fill="#E6FBFF" text-anchor="start">engineering responsibilities.</text>
   </g>
 </svg>

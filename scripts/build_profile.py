@@ -78,213 +78,106 @@ def text(x, y, s, size, fill=ICE, bold=False, anchor="start", ls=None):
             f'text-anchor="{anchor}">{esc(s)}</text>')
 
 
-# ---------------------------------------------------------------- 3D crystal
-# A crystal cluster: a central hexagonal crystal, two smaller satellites and an inner
-# octahedral energy core. Geometry is real 3D. Each frame is projected orthographically,
-# back faces are culled, and each facet is shaded with one key light plus a Fresnel
-# term (edges glow). Frames are baked into SMIL `values`, so the motion is a slow,
-# looping yaw and pitch sway with no script and no CSS.
-CRYSTAL_BOX = 400           # local viewBox of the crystal, in px
-CRYSTAL_UNIT = 118          # px per object unit
-CRYSTAL_FRAMES = 24         # keyframes per loop (linear between frames)
-CRYSTAL_LOOP_S = 48         # seconds per loop
-YAW0, PITCH0 = -0.42, 0.18  # base three-quarter view
-YAW_AMP, PITCH_AMP = 0.40, 0.14
+# ---------------------------------------------------------------- blockchain visual
+# Interconnected floating glass blocks in isometric 3D, with glowing network nodes and
+# data particles travelling along the links. Geometry is projected here; motion is SMIL only.
+VIS_U = 44                                   # px per block unit
+BLOCKS = [(0, 0, 0), (1, 0, 0), (1, 0, 1), (2, 0, 1), (2, 1, 1), (0, 1, 0)]
+LINKS = [(0, 1), (1, 2), (2, 3), (3, 4), (0, 5)]
+FACE_STYLE = {"top": ("#22D3EE", 0.46), "right": ("#1D4ED8", 0.42), "front": ("#0E7490", 0.38)}
 
 
-def _rot_x(p, a):
-    x, y, z = p
-    return (x, y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a))
+def _proj(x, y, z):
+    return ((x - z) * 0.8660 * VIS_U, ((x + z) * 0.5 - y) * VIS_U)
 
 
-def _rot_y(p, a):
-    x, y, z = p
-    return (x * math.cos(a) + z * math.sin(a), y, -x * math.sin(a) + z * math.cos(a))
+def _faces_of(b):
+    x, y, z = b
+    return {
+        "top": [(x, y + 1, z), (x + 1, y + 1, z), (x + 1, y + 1, z + 1), (x, y + 1, z + 1)],
+        "right": [(x + 1, y, z), (x + 1, y + 1, z), (x + 1, y + 1, z + 1), (x + 1, y, z + 1)],
+        "front": [(x, y, z + 1), (x + 1, y, z + 1), (x + 1, y + 1, z + 1), (x, y + 1, z + 1)],
+    }
 
 
-def _rot_z(p, a):
-    x, y, z = p
-    return (x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a), z)
+def _centre3(b):
+    return (b[0] + 0.5, b[1] + 0.5, b[2] + 0.5)
 
 
-def _add(a, b):
-    return (a[0] + b[0], a[1] + b[1], a[2] + b[2])
+_VIS = {}
 
 
-def _sub(a, b):
-    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+def _visual_inner():
+    """Blocks, links, nodes and particles in local 400x400 coordinates, centred."""
+    if "inner" in _VIS:
+        return _VIS["inner"]
+    pts = []
+    for b in BLOCKS:
+        for face in _faces_of(b).values():
+            pts += [_proj(*p) for p in face]
+    ox = 200 - (min(p[0] for p in pts) + max(p[0] for p in pts)) / 2
+    oy = 200 - (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2
+
+    def P(p3):
+        x, y = _proj(*p3)
+        return x + ox, y + oy
+
+    out_links, out_blocks, out_nodes = [], [], []
+    for n, (i, j) in enumerate(LINKS):
+        a, b = P(_centre3(BLOCKS[i])), P(_centre3(BLOCKS[j]))
+        out_links.append(
+            f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="{CYAN}" '
+            f'stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="6 6">'
+            f'<animate attributeName="stroke-dashoffset" values="0;-24" dur="2.4s" repeatCount="indefinite"/></line>')
+        path = f"M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f}"
+        for k in range(2):
+            out_links.append(
+                f'<rect x="-2.5" y="-2.5" width="5" height="5" fill="{ICE}">'
+                f'<animateMotion dur="3.4s" begin="{k * 1.7 + n * 0.3:.1f}s" repeatCount="indefinite" path="{path}"/></rect>')
+
+    for b in sorted(BLOCKS, key=lambda q: q[0] + q[1] + q[2]):
+        for name in ("right", "front", "top"):
+            col, op = FACE_STYLE[name]
+            poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in (P(p) for p in _faces_of(b)[name]))
+            out_blocks.append(
+                f'<polygon points="{poly}" fill="{col}" fill-opacity="{op}" stroke="{ICE}" '
+                f'stroke-opacity="0.55" stroke-width="1.1" stroke-linejoin="round"/>')
+        t0, t1 = P(_faces_of(b)["top"][0]), P(_faces_of(b)["top"][1])
+        out_blocks.append(
+            f'<line x1="{t0[0]:.1f}" y1="{t0[1]:.1f}" x2="{t1[0]:.1f}" y2="{t1[1]:.1f}" '
+            f'stroke="{ICE}" stroke-opacity="0.85" stroke-width="1.6"/>')
+
+    for n, b in enumerate(BLOCKS):
+        cx, cy = P((b[0] + 0.5, b[1] + 1, b[2] + 0.5))
+        r = 5.5
+        pts4 = f"{cx:.1f},{cy - r:.1f} {cx + r:.1f},{cy:.1f} {cx:.1f},{cy + r:.1f} {cx - r:.1f},{cy:.1f}"
+        out_nodes.append(
+            f'<polygon points="{pts4}" fill="{ICE}" filter="url(#vglow)">'
+            f'<animate attributeName="opacity" values="0.55;1;0.55" dur="3s" begin="{n * 0.5:.1f}s" repeatCount="indefinite"/></polygon>')
+
+    _VIS["inner"] = "\n".join(out_links) + "\n" + "\n".join(out_blocks) + "\n" + "\n".join(out_nodes)
+    return _VIS["inner"]
 
 
-def _cross(a, b):
-    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
-
-
-def _norm(v):
-    m = math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2) or 1.0
-    return (v[0] / m, v[1] / m, v[2] / m)
-
-
-def _dot(a, b):
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-
-
-def _mix(c1, c2, t):
-    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
-    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
-    t = max(0.0, min(1.0, t))
-    return "#" + "".join(f"{round(a[i] + (b[i] - a[i]) * t):02X}" for i in range(3))
-
-
-def _hex_bipyramid(rad, top, bot):
-    """Triangles of a hexagonal bipyramid around the origin, pointed top and bottom."""
-    g = [(rad * math.cos(math.radians(60 * k)), 0.0, rad * math.sin(math.radians(60 * k)))
-         for k in range(6)]
-    T, B = (0.0, -top, 0.0), (0.0, bot, 0.0)
-    tris = []
-    for k in range(6):
-        g0, g1 = g[k], g[(k + 1) % 6]
-        tris.append((T, g0, g1))
-        tris.append((B, g1, g0))
-    return tris
-
-
-def _octahedron(a):
-    tris = []
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            for sz in (-1, 1):
-                tris.append(((sx * a, 0.0, 0.0), (0.0, sy * a, 0.0), (0.0, 0.0, sz * a)))
-    return tris
-
-
-def _place(tris, tilt, offset):
-    return [tuple(_add(_rot_z(p, tilt), offset) for p in t) for t in tris]
-
-
-def _faces(tris, center, tag):
-    """Attach an outward unit normal (object space) to each triangle."""
-    out = []
-    for t in tris:
-        n = _norm(_cross(_sub(t[1], t[0]), _sub(t[2], t[0])))
-        cen = tuple(sum(p[i] for p in t) / 3 for i in range(3))
-        if _dot(n, _sub(cen, center)) < 0:
-            n = (-n[0], -n[1], -n[2])
-        out.append({"v": t, "n": n, "tag": tag})
-    return out
-
-
-def _scene():
-    faces = []
-    faces += _faces(_hex_bipyramid(0.95, 1.35, 1.05), (0.0, 0.0, 0.0), "main")
-    for offset, tilt in [((-0.80, 0.42, 0.22), -0.35), ((0.74, 0.52, -0.30), 0.45)]:
-        tris = _place(_hex_bipyramid(0.95 * 0.42, 1.35 * 0.42, 1.05 * 0.42), tilt, offset)
-        faces += _faces(tris, offset, "sat")
-    core = _octahedron(0.40)
-    faces = _faces(core, (0.0, 0.0, 0.0), "core") + faces   # core is drawn first (underneath)
-    return faces
-
-
-def _frame_pose(k):
-    th = 2 * math.pi * k / CRYSTAL_FRAMES
-    return YAW0 + YAW_AMP * math.sin(th), PITCH0 + PITCH_AMP * math.sin(2 * th)
-
-
-_LIGHT = _norm((-0.5, -0.75, 0.8))
-_HALF = _norm(_add(_LIGHT, (0.0, 0.0, 1.0)))
-
-
-def _pose_points(faces):
-    """For each face, the projected points, colours and opacities for every frame."""
-    data = {id(f): {"pts": [], "fill": [], "fo": [], "so": []} for f in faces}
-    for k in range(CRYSTAL_FRAMES):
-        yaw, pitch = _frame_pose(k)
-
-        def world(p):
-            return _rot_x(_rot_y(p, yaw), pitch)
-
-        for f in faces:
-            vs = [world(p) for p in f["v"]]
-            n = world(f["n"])
-            d = max(0.0, _dot(n, _LIGHT))
-            spec = max(0.0, _dot(n, _HALF)) ** 28
-            fres = (1.0 - n[2]) ** 2
-            front = n[2] > 0.02
-            if f["tag"] == "core":
-                col = _mix("#0EA5E9", ICE, 0.25 + 0.6 * spec)
-                fo = (0.55 + 0.35 * d) if front else 0.0
-                so = 0.0
-            else:
-                col = _mix(_mix(DEEP, CYAN, 0.12 + 0.88 * d), ICE, min(1.0, 0.85 * spec + 0.2 * fres))
-                fo = (0.18 + 0.42 * fres + 0.18 * d) if front else 0.0
-                so = (0.25 + 0.45 * fres) if front else 0.0
-            pts = " ".join(f"{200 + CRYSTAL_UNIT * v[0]:.0f},{200 + CRYSTAL_UNIT * v[1]:.0f}" for v in vs)
-            rec = data[id(f)]
-            rec["pts"].append(pts)
-            rec["fill"].append(col)
-            rec["fo"].append(f"{fo:.2f}")
-            rec["so"].append(f"{so:.2f}")
-            if k == 0:
-                f["depth0"] = sum(v[2] for v in vs) / 3
-    return data
-
-
-def _crystal_polys(faces):
-    data = _pose_points(faces)
-    order = sorted(faces, key=lambda f: (f["tag"] != "core", f.get("depth0", 0.0)))
-    dur = f"{CRYSTAL_LOOP_S}s"
-    polys = []
-    for f in order:
-        rec = data[id(f)]
-        if f["tag"] == "core":
-            group = "core"
-        else:
-            group = "glass"
-        polys.append(
-            f'<polygon points="{rec["pts"][0]}" fill="{rec["fill"][0]}" fill-opacity="{rec["fo"][0]}" '
-            f'stroke="{ICE}" stroke-opacity="{rec["so"][0]}" stroke-width="1" stroke-linejoin="round" data-g="{group}">'
-            f'<animate attributeName="points" values="{";".join(rec["pts"])}" dur="{dur}" repeatCount="indefinite"/>'
-            f'<animate attributeName="fill" values="{";".join(rec["fill"])}" dur="{dur}" repeatCount="indefinite"/>'
-            f'<animate attributeName="fill-opacity" values="{";".join(rec["fo"])}" dur="{dur}" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-opacity" values="{";".join(rec["so"])}" dur="{dur}" repeatCount="indefinite"/>'
-            f'</polygon>')
-    core = [p for p, f in zip(polys, order) if f["tag"] == "core"]
-    glass = [p for p, f in zip(polys, order) if f["tag"] != "core"]
-    core_group = ('<g filter="url(#cglow)"><animate attributeName="opacity" values="0.72;1;0.72" '
-                  'dur="4s" repeatCount="indefinite"/>' + "\n".join(core) + "</g>")
-    return core_group + "\n" + "\n".join(glass)
-
-
-_CRYSTAL_CACHE = {}
-
-
-def _crystal_inner():
-    if "inner" not in _CRYSTAL_CACHE:
-        _CRYSTAL_CACHE["inner"] = _crystal_polys(_scene())
-    return _CRYSTAL_CACHE["inner"]
-
-
-def crystal_defs():
-    return ('<filter id="cglow" x="-50%" y="-50%" width="200%" height="200%">'
-            '<feGaussianBlur stdDeviation="6" result="b"/>'
+def visual_defs():
+    return ('<filter id="vglow" x="-60%" y="-60%" width="220%" height="220%">'
+            '<feGaussianBlur stdDeviation="3" result="b"/>'
             '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
 
 
-def crystal_group(cx, cy, k):
-    """The crystal placed with its centre at (cx, cy) on the page, scaled by k, with a gentle float."""
-    tx, ty = cx - CRYSTAL_BOX / 2 * k, cy - CRYSTAL_BOX / 2 * k
-    return (f'<g transform="translate({tx:.1f} {ty:.1f}) scale({k})">\n'
-            '<g>'
+def visual_group(cx, cy, k):
+    """The block cluster centred at (cx, cy) on the page, scaled by k, with a gentle float."""
+    tx, ty = cx - 200 * k, cy - 200 * k
+    return (f'<g transform="translate({tx:.1f} {ty:.1f}) scale({k})">\n<g>'
             '<animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" '
             'keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" '
             'dur="6s" repeatCount="indefinite"/>\n'
-            + _crystal_inner() +
-            '\n</g></g>')
-
+            + _visual_inner() + '\n</g></g>')
 
 
 # ---------------------------------------------------------------- hero (animated)
 HERO_W, HERO_H = 1280, 440
-CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE = 1040, 215, 1.2
+CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE = 1040, 215, 1.45
 
 
 def avatar_particles(cx, cy, rnd):
@@ -335,7 +228,7 @@ def hero():
                 f'<animate attributeName="opacity" values="{op:.2f};{op * 0.25:.2f};{op:.2f}" '
                 f'dur="{dur / 2:.1f}s" repeatCount="indefinite"/></circle>')
 
-    crystal_svg = crystal_group(CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE)
+    crystal_svg = visual_group(CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE)
 
     chips = [("2×", "National Hackathon Finalist"),
              ("500+", "LeetCode problems solved"),
@@ -384,7 +277,7 @@ def hero():
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="12"/>
     </filter>
-    {crystal_defs()}
+    {visual_defs()}
   </defs>
 
   <rect width="{HERO_W}" height="{HERO_H}" fill="url(#bg)"/>
@@ -406,7 +299,7 @@ def hero():
     {chr(10).join(particles[42:])}
   </g>
 
-  <!-- 3D crystal: transparent glass facets, glowing core, gentle float -->
+  <!-- blockchain visual: glass blocks, network nodes, data particles -->
   {crystal_svg}
 
   <!-- avatar particles: small cyan/blue dots drifting around the mascot -->
@@ -540,11 +433,8 @@ def experience():
     c.p.append(text(PAD, c.y + TITLE, "Annexra Private Limited", TITLE, ICE, bold=True))
     c.y += round(TITLE * 1.5)
     c.badge("Backend Developer Intern")
-    c.para("4 Months (August 2026 – November 2026)", SMALL + 3, MUTED, gap=12)
-    c.bullets([
-        "Worked on backend development and software engineering tasks.",
-        "Contributed to projects including Banya, Dr. Praveena Thalluru's Portfolio and Rental Space.",
-    ])
+    c.para("August 2026 – November 2026 (4 months)", SMALL + 3, MUTED, gap=12)
+    c.bullets(["Worked on backend development and software engineering responsibilities."])
     return c, "Experience and leadership"
 
 
@@ -632,7 +522,7 @@ def connect():
     return c, "Let's connect"
 
 
-PROJECT_GAP = 35  # spacing between project entries; tuned so both README columns end level
+PROJECT_GAP = 14  # spacing between project entries; tuned so both README columns end level
 
 CARDS = {
     "card-experience": experience,
@@ -650,11 +540,11 @@ def main():
     with open(os.path.join(ASSETS, "hero.svg"), "w", encoding="utf-8") as fh:
         fh.write(hero())
     print("hero.svg written")
-    with open(os.path.join(ASSETS, "crystal.svg"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(ASSETS, "blockchain-visual.svg"), "w", encoding="utf-8") as fh:
         fh.write('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-                 'viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Holographic crystal">'
-                 '<defs>' + crystal_defs() + '</defs>\n' + crystal_group(200, 200, 1.0) + '\n</svg>\n')
-    print("crystal.svg written")
+                 'viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Blockchain visual">'
+                 '<defs>' + visual_defs() + '</defs>\n' + visual_group(200, 200, 1.0) + '\n</svg>\n')
+    print("blockchain-visual.svg written")
     for name, fn in CARDS.items():
         card, aria = fn()
         with open(os.path.join(ASSETS, f"{name}.svg"), "w", encoding="utf-8") as fh:
