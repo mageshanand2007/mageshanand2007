@@ -10,19 +10,19 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/card-experience.svg" alt="01 Experience and leadership" width="100%"></td>
-    <td width="50%" valign="top"><img src="assets/card-projects.svg" alt="02 Featured projects" width="100%"></td>
+    <td width="50%" valign="top">
+      <img src="assets/card-experience.svg" alt="01 Experience and leadership" width="100%"><br><br>
+      <img src="assets/card-projects.svg" alt="02 Featured projects" width="100%">
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/card-achievements.svg" alt="03 Achievements" width="100%"><br><br>
+      <img src="assets/card-education.svg" alt="04 Education" width="100%"><br><br>
+      <img src="assets/card-exploring.svg" alt="05 Currently exploring" width="100%"><br><br>
+      <img src="assets/card-about.svg" alt="06 About" width="100%">
+    </td>
   </tr>
   <tr>
-    <td colspan="2" valign="top"><img src="assets/card-skills.svg" alt="03 Technical skills" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img src="assets/card-achievements.svg" alt="04 Achievements" width="100%"></td>
-    <td width="50%" valign="top"><img src="assets/card-education.svg" alt="05 Education" width="100%"></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><img src="assets/card-about.svg" alt="06 About" width="100%"></td>
-    <td width="50%" valign="top"><img src="assets/card-exploring.svg" alt="07 Currently exploring" width="100%"></td>
+    <td colspan="2" valign="top"><img src="assets/card-skills.svg" alt="07 Technical skills" width="100%"></td>
   </tr>
   <tr>
     <td colspan="2" valign="top"><img src="assets/card-connect.svg" alt="08 Let's connect" width="100%"></td>

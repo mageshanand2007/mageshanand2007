@@ -1,8 +1,9 @@
 """Build the profile README visuals.
 
 Outputs (self-contained SVG: no scripts, no CSS files, no external images):
-  assets/hero.svg      animated hero. SMIL animation only: rotating wireframe sphere,
-                       orbit ring, floating particles, parallax grid, scan line.
+  assets/hero.svg      animated hero. A faceted 3D crystal with lighting and a soft
+                       shadow that floats gently, plus a slow particle drift and a
+                       parallax grid. Motion is SMIL only.
   assets/card-*.svg    static section cards (no animation).
 
 Inputs:
@@ -26,6 +27,7 @@ FAMILY = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 NAVY = "#040A1C"
 NAVY2 = "#071A33"
+DEEP = "#0B2A52"
 CYAN = "#22D3EE"
 BLUE = "#3B82F6"
 SKY = "#7DD3FC"
@@ -76,9 +78,106 @@ def text(x, y, s, size, fill=ICE, bold=False, anchor="start", ls=None):
             f'text-anchor="{anchor}">{esc(s)}</text>')
 
 
+# ---------------------------------------------------------------- 3D crystal
+def _rot_y(p, a):
+    x, y, z = p
+    return (x * math.cos(a) + z * math.sin(a), y, -x * math.sin(a) + z * math.cos(a))
+
+
+def _rot_x(p, a):
+    x, y, z = p
+    return (x, y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a))
+
+
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _norm(v):
+    m = math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2) or 1.0
+    return (v[0] / m, v[1] / m, v[2] / m)
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _mix(c1, c2, t):
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    t = max(0.0, min(1.0, t))
+    return "#" + "".join(f"{round(a[i] + (b[i] - a[i]) * t):02X}" for i in range(3))
+
+
+def crystal(cx, cy, s):
+    """Faceted hexagonal crystal, flat-shaded with one key light and a specular highlight.
+
+    Built from 3D geometry: a hexagonal girdle with a taller apex on top. Back faces are
+    culled, so only visible facets are drawn. Returns (svg_fragment, bottom_y)."""
+    yaw, tilt = math.radians(-28), math.radians(12)
+    girdle = [(math.cos(math.radians(60 * k)) * 0.95, 0.0, math.sin(math.radians(60 * k)) * 0.95)
+              for k in range(6)]
+    top = (0.0, -1.35, 0.0)
+    bottom = (0.0, 1.05, 0.0)
+
+    def view(p):
+        q = _rot_x(_rot_y(p, yaw), tilt)
+        return q
+
+    light = _norm((-0.55, -0.75, 0.75))           # key light: upper left, in front
+    eye = (0.0, 0.0, 1.0)                          # orthographic camera on +z
+    half = _norm((light[0] + eye[0], light[1] + eye[1], light[2] + eye[2]))
+
+    faces = []
+    for k in range(6):
+        g0, g1 = girdle[k], girdle[(k + 1) % 6]
+        faces.append((top, g0, g1))
+        faces.append((bottom, g1, g0))
+
+    polys = []
+    for f in faces:
+        vs = [view(p) for p in f]
+        centroid = tuple(sum(v[i] for v in vs) / 3 for i in range(3))
+        n = _norm(_cross(_sub(vs[1], vs[0]), _sub(vs[2], vs[0])))
+        if _dot(n, centroid) < 0:               # make normals point outward
+            n = (-n[0], -n[1], -n[2])
+        if n[2] <= 0.02:                        # back-facing: culled
+            continue
+        diffuse = max(0.0, _dot(n, light))
+        spec = max(0.0, _dot(n, half)) ** 28
+        base = _mix(DEEP, CYAN, 0.18 + 0.82 * diffuse)
+        color = _mix(base, ICE, min(1.0, spec * 0.9 + max(0.0, diffuse - 0.85) * 0.5))
+        pts = " ".join(f"{cx + s * v[0]:.1f},{cy + s * v[1]:.1f}" for v in vs)
+        polys.append(f'<polygon points="{pts}" fill="{color}" fill-opacity="0.94" '
+                     f'stroke="{ICE}" stroke-opacity="0.38" stroke-width="1.1" stroke-linejoin="round"/>')
+
+    bottom_y = cy + s * max(view(p)[1] for p in girdle + [bottom])
+    shadow_y = bottom_y + 26
+    shadow = (f'<ellipse cx="{cx}" cy="{shadow_y:.1f}" rx="{s * 0.78:.0f}" ry="{s * 0.13:.0f}" '
+              f'fill="#000000" opacity="0.5" filter="url(#soft)">'
+              f'<animate attributeName="rx" values="{s * 0.78:.0f};{s * 0.6:.0f};{s * 0.78:.0f}" '
+              f'keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" '
+              f'dur="6s" repeatCount="indefinite"/></ellipse>')
+    float_group = (
+        '<g>'
+        '<animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" '
+        'keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" '
+        'dur="6s" repeatCount="indefinite"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{s * 1.05:.0f}" fill="url(#glowC)" opacity="0.8"/>'
+        + "\n".join(polys) +
+        f'<polygon points="{cx - s * 0.1:.1f},{cy - s * 0.85:.1f} {cx + s * 0.02:.1f},{cy - s * 0.55:.1f} '
+        f'{cx - s * 0.25:.1f},{cy - s * 0.55:.1f}" fill="{ICE}" opacity="0.35" filter="url(#soft)"/>'
+        '</g>')
+    return shadow + "\n" + float_group, bottom_y
+
+
 # ---------------------------------------------------------------- hero (animated)
 HERO_W, HERO_H = 1280, 440
-SPHERE_CX, SPHERE_CY, SPHERE_R = 1070, 212, 146
+CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_S = 1040, 200, 132
 
 
 def hero():
@@ -86,7 +185,7 @@ def hero():
     with open(os.path.join(ASSETS, "avatar.jpg"), "rb") as fh:
         avatar_b64 = base64.b64encode(fh.read()).decode()
 
-    # Particles: two depth layers. The far layer drifts less, which reads as parallax.
+    # Particles in two depth layers. The far layer drifts less, which reads as parallax.
     particles = []
     for layer, (n, rmin, rmax, dmin, dmax, drift) in enumerate([
         (42, 0.7, 1.5, 16, 24, 10),   # far
@@ -106,32 +205,7 @@ def hero():
                 f'<animate attributeName="opacity" values="{op:.2f};{op * 0.25:.2f};{op:.2f}" '
                 f'dur="{dur / 2:.1f}s" repeatCount="indefinite"/></circle>')
 
-    # Wireframe sphere. Meridians are ellipses whose rx follows |cos(angle)|, so
-    # they sweep around the vertical axis: a 3D rotation without any per-frame paths.
-    cx, cy, r = SPHERE_CX, SPHERE_CY, SPHERE_R
-    meridians = []
-    for i in range(12):
-        phase = i * 15
-        vals = [r * abs(math.cos(math.radians(phase + f * 5))) for f in range(37)]
-        vs = ";".join(f"{v:.1f}" for v in vals)
-        meridians.append(
-            f'<ellipse cx="{cx}" cy="{cy}" rx="{vals[0]:.1f}" ry="{r}" fill="none" '
-            f'stroke="url(#ring)" stroke-width="1.3" opacity="0.85">'
-            f'<animate attributeName="rx" values="{vs}" dur="12s" repeatCount="indefinite"/></ellipse>')
-
-    # Latitude rings, drawn as tilted ellipses (viewed from slightly above).
-    parallels = []
-    for lat in (-60, -30, 0, 30, 60):
-        rx = r * math.cos(math.radians(lat))
-        ry = rx * 0.24
-        py = cy - r * math.sin(math.radians(lat)) * 0.97
-        parallels.append(
-            f'<ellipse cx="{cx}" cy="{py:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="none" '
-            f'stroke="{CYAN}" stroke-width="1" opacity="0.45"/>')
-
-    orbit_rx = 190
-    orbit_d = (f"M {cx - orbit_rx} {cy} a {orbit_rx} 60 0 1 0 {2 * orbit_rx} "
-               f"a {orbit_rx} 60 0 1 0 {-2 * orbit_rx} 0")
+    crystal_svg, _ = crystal(CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_S)
 
     chips = [("2×", "National Hackathon Finalist"),
              ("500+", "LeetCode problems solved"),
@@ -148,8 +222,8 @@ def hero():
 
     intro = ("CSE undergraduate at Chennai Institute of Technology. I build scalable backend "
              "systems and explore how AI and Web3 can solve real problems, one commit at a time.")
-    intro_lines = wrap(intro, 560, 18)
-    intro_svg = [text(280, 244 + i * 26, line, 18, MUTED) for i, line in enumerate(intro_lines)]
+    intro_svg = [text(280, 244 + i * 26, line, 18, MUTED)
+                 for i, line in enumerate(wrap(intro, 560, 18))]
 
     title = "Backend Developer | AI/ML Enthusiast | Blockchain Explorer"
     if tw(title, 21) > 600:
@@ -161,22 +235,13 @@ def hero():
       <stop offset="0" stop-color="{NAVY}"/><stop offset="0.55" stop-color="{NAVY2}"/><stop offset="1" stop-color="{NAVY}"/>
     </linearGradient>
     <radialGradient id="glowC" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="{CYAN}" stop-opacity="0.22"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
+      <stop offset="0" stop-color="{CYAN}" stop-opacity="0.28"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="{BLUE}" stop-opacity="0.18"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="body" cx="0.38" cy="0.32" r="0.75">
-      <stop offset="0" stop-color="#0E3A63" stop-opacity="0.75"/><stop offset="1" stop-color="#040A1C" stop-opacity="0.55"/>
-    </radialGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{ICE}"/><stop offset="1" stop-color="{CYAN}"/>
-    </linearGradient>
     <linearGradient id="nm" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="{ICE}"/><stop offset="1" stop-color="{CYAN}"/>
-    </linearGradient>
-    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset="0.5" stop-color="{CYAN}" stop-opacity="0.5"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M48 0H0V48" fill="none" stroke="{CYAN}" stroke-opacity="0.1" stroke-width="1"/>
@@ -187,12 +252,12 @@ def hero():
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="14"/>
+      <feGaussianBlur stdDeviation="12"/>
     </filter>
   </defs>
 
   <rect width="{HERO_W}" height="{HERO_H}" fill="url(#bg)"/>
-  <circle cx="{cx}" cy="{cy}" r="430" fill="url(#glowC)"/>
+  <circle cx="{CRYSTAL_CX}" cy="{CRYSTAL_CY}" r="420" fill="url(#glowB)" opacity="0.7"/>
   <circle cx="120" cy="440" r="380" fill="url(#glowB)"/>
 
   <!-- parallax layer 1: grid drifts slowly (seamless, 48px tile) -->
@@ -210,36 +275,10 @@ def hero():
     {chr(10).join(particles[42:])}
   </g>
 
-  <!-- scan line -->
-  <rect x="0" y="0" width="{HERO_W}" height="2" fill="url(#scan)">
-    <animate attributeName="y" values="0;{HERO_H}" dur="7s" repeatCount="indefinite"/>
-  </rect>
+  <!-- 3D crystal: lit facets, soft shadow, gentle float -->
+  {crystal_svg}
 
-  <!-- holographic sphere, floating -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="6s" repeatCount="indefinite"/>
-    <circle cx="{cx}" cy="{cy}" r="{r + 16}" fill="url(#glowC)" opacity="0.9"/>
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#body)" stroke="{CYAN}" stroke-opacity="0.8" stroke-width="1.6" filter="url(#glow)"/>
-    <g filter="url(#glow)">
-      {chr(10).join(parallels)}
-      {chr(10).join(meridians)}
-    </g>
-    <circle cx="{cx - 58}" cy="{cy - 62}" r="36" fill="{ICE}" opacity="0.12" filter="url(#soft)"/>
-  </g>
-
-  <!-- orbit ring with a travelling light -->
-  <g transform="rotate(-18 {cx} {cy})">
-    <path d="{orbit_d}" fill="none" stroke="{CYAN}" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="4 7"/>
-    <path id="orbit" d="{orbit_d}" fill="none" stroke="none"/>
-    <circle r="6" fill="{ICE}" filter="url(#glow)">
-      <animateMotion dur="9s" repeatCount="indefinite"><mpath xlink:href="#orbit"/></animateMotion>
-    </circle>
-  </g>
-
-  <!-- avatar -->
-  <circle cx="166" cy="166" r="104" fill="none" stroke="{CYAN}" stroke-dasharray="6 10" stroke-opacity="0.6" stroke-width="1.5">
-    <animateTransform attributeName="transform" type="rotate" from="0 166 166" to="360 166 166" dur="30s" repeatCount="indefinite"/>
-  </circle>
+  <!-- avatar: static ring -->
   <circle cx="166" cy="166" r="92" fill="{NAVY2}" stroke="{CYAN}" stroke-width="3" filter="url(#glow)"/>
   <image x="78" y="78" width="176" height="176" href="data:image/jpeg;base64,{avatar_b64}" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>
 
@@ -287,6 +326,13 @@ class Card:
                 self.p.append(text(PAD + ind, self.y + size, line, size, ICE))
                 self.y += round(size * 1.45)
             self.y += gap
+
+    def badge(self, label, size=SMALL):
+        h = size + 14
+        cw = tw(label, size, True) + 2 * CHIP_PAD + 4
+        self.p.append(f'<rect x="{PAD}" y="{self.y}" width="{cw:.1f}" height="{h}" rx="{h / 2}" fill="{CYAN}"/>')
+        self.p.append(text(PAD + cw / 2, self.y + h / 2 + size * 0.36, label, size, NAVY, True, "middle"))
+        self.y += h + 16
 
     def chips(self, labels, size=SMALL, bold=False, gap=10):
         h = size + 16
@@ -356,9 +402,47 @@ SKILLS = [
 def experience():
     c = Card(640)
     c.header("01 // EXPERIENCE & LEADERSHIP")
-    c.item("Hackathons", "2× National Hackathon Finalist, competing at national level.")
-    c.item("Open Source", "Open source contributions and public projects on GitHub.")
+    c.p.append(text(PAD, c.y + TITLE, "Annexra Private Limited", TITLE, ICE, bold=True))
+    c.y += round(TITLE * 1.5)
+    c.badge("Backend Developer Intern")
+    c.para("4 Months (August 2026 – November 2026)", SMALL + 3, MUTED, gap=12)
+    c.bullets([
+        "Worked on backend development and software engineering tasks.",
+        "Contributed to projects including Banya, Dr. Praveena Thalluru's Portfolio and Rental Space.",
+    ])
     return c, "Experience and leadership"
+
+
+def achievements():
+    c = Card(640)
+    c.header("03 // ACHIEVEMENTS")
+    c.stats([("2×", "National Hackathon Finalist"),
+             ("500+", "LeetCode problems solved"),
+             ("1750+", "LeetCode contest rating")])
+    return c, "Achievements"
+
+
+def education():
+    c = Card(640)
+    c.header("04 // EDUCATION")
+    c.para("B.E. Computer Science and Engineering", TITLE, ICE, gap=6, bold=True)
+    c.para("Chennai Institute of Technology, Chennai", BODY, MUTED, gap=12)
+    c.chips(["CGPA: 8.75"], bold=True)
+    return c, "Education"
+
+
+def exploring():
+    c = Card(640)
+    c.header("05 // CURRENTLY EXPLORING")
+    c.bullets([
+        "Advanced Machine Learning",
+        "AI Agents and Multi-Agent Systems",
+        "Retrieval-Augmented Generation (RAG)",
+        "Advanced Data Structures and Algorithms",
+        "Scalable Backend Architecture",
+        "Blockchain and Web3 Development",
+    ])
+    return c, "Currently exploring"
 
 
 def projects():
@@ -380,34 +464,6 @@ def projects():
     return c, "Featured projects"
 
 
-def skills():
-    c = Card(1280)
-    c.header("03 // TECHNICAL SKILLS")
-    for group, items in SKILLS:
-        c.p.append(text(PAD, c.y + SMALL + 4, group.upper(), SMALL, CYAN, bold=True, ls=1.5))
-        c.y += SMALL + 14
-        c.chips(items)
-    return c, "Technical skills"
-
-
-def achievements():
-    c = Card(640)
-    c.header("04 // ACHIEVEMENTS")
-    c.stats([("2×", "National Hackathon Finalist"),
-             ("500+", "LeetCode problems solved"),
-             ("1750+", "LeetCode contest rating")])
-    return c, "Achievements"
-
-
-def education():
-    c = Card(640)
-    c.header("05 // EDUCATION")
-    c.para("B.E. Computer Science and Engineering", TITLE, ICE, gap=6, bold=True)
-    c.para("Chennai Institute of Technology, Chennai", BODY, MUTED, gap=12)
-    c.chips(["CGPA: 8.75"], bold=True)
-    return c, "Education"
-
-
 def about():
     c = Card(640)
     c.header("06 // ABOUT")
@@ -423,18 +479,14 @@ def about():
     return c, "About"
 
 
-def exploring():
-    c = Card(640)
-    c.header("07 // CURRENTLY EXPLORING")
-    c.bullets([
-        "Advanced Machine Learning",
-        "AI Agents and Multi-Agent Systems",
-        "Retrieval-Augmented Generation (RAG)",
-        "Advanced Data Structures and Algorithms",
-        "Scalable Backend Architecture",
-        "Blockchain and Web3 Development",
-    ])
-    return c, "Currently exploring"
+def skills():
+    c = Card(1280)
+    c.header("07 // TECHNICAL SKILLS")
+    for group, items in SKILLS:
+        c.p.append(text(PAD, c.y + SMALL + 4, group.upper(), SMALL, CYAN, bold=True, ls=1.5))
+        c.y += SMALL + 14
+        c.chips(items)
+    return c, "Technical skills"
 
 
 def connect():
@@ -447,12 +499,12 @@ def connect():
 
 CARDS = {
     "card-experience": experience,
-    "card-projects": projects,
-    "card-skills": skills,
     "card-achievements": achievements,
     "card-education": education,
-    "card-about": about,
     "card-exploring": exploring,
+    "card-projects": projects,
+    "card-about": about,
+    "card-skills": skills,
     "card-connect": connect,
 }
 
@@ -460,7 +512,7 @@ CARDS = {
 def main():
     with open(os.path.join(ASSETS, "hero.svg"), "w", encoding="utf-8") as fh:
         fh.write(hero())
-    print(f"hero.svg written")
+    print("hero.svg written")
     for name, fn in CARDS.items():
         card, aria = fn()
         with open(os.path.join(ASSETS, f"{name}.svg"), "w", encoding="utf-8") as fh:
