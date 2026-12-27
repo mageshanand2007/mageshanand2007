@@ -6,45 +6,31 @@
 
 <a href="https://github.com/mageshanand2007"><b>GitHub</b></a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/magesh-anand-u-b27baa383"><b>LinkedIn</b></a> &nbsp;·&nbsp; <a href="https://leetcode.com/u/mageshanand_u/"><b>LeetCode</b></a> &nbsp;·&nbsp; <a href="mailto:mageshanand333@gmail.com"><b>Email</b></a>
 
-<br><br>
-
 <h3>01 // FEATURED PROJECTS</h3>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/mageshanand2007/Golden-Hour"><b>Golden Hour</b></a><br>
-      AI-powered emergency assistance platform featuring intelligent voice interaction and real-time emergency support.<br>
-      <img src="https://img.shields.io/badge/AI-0B2A52?style=flat-square" alt="AI"> <img src="https://img.shields.io/badge/Voice-0B2A52?style=flat-square" alt="Voice"> <img src="https://img.shields.io/badge/Realtime-0B2A52?style=flat-square" alt="Realtime">
+      <a href="https://github.com/mageshanand2007/Golden-Hour"><img src="assets/project-1.svg" alt="Golden Hour project" width="100%"></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/mageshanand2007/Frost-Guard"><b>FrostGuard</b></a><br>
-      Winter emergency management platform for Toronto, providing weather intelligence, risk monitoring and emergency coordination.<br>
-      <img src="https://img.shields.io/badge/Python-0B2A52?style=flat-square" alt="Python"> <img src="https://img.shields.io/badge/Emergency-0B2A52?style=flat-square" alt="Emergency"> <img src="https://img.shields.io/badge/Weather-0B2A52?style=flat-square" alt="Weather">
+      <a href="https://github.com/mageshanand2007/Frost-Guard"><img src="assets/project-2.svg" alt="FrostGuard project" width="100%"></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/mageshanand2007/Multi-Agent-AI-design-Review"><b>Multi-Agent AI Design</b></a><br>
-      An AI-powered multi-agent system designed to review software architecture and engineering decisions. Uses coordinated AI agents to analyze designs, identify issues and provide actionable recommendations.<br>
-      <img src="https://img.shields.io/badge/AI%20Agents-0B2A52?style=flat-square" alt="AI Agents"> <img src="https://img.shields.io/badge/JavaScript-0B2A52?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/Design%20Review-0B2A52?style=flat-square" alt="Design Review">
+      <a href="https://github.com/mageshanand2007/Multi-Agent-AI-design-Review"><img src="assets/project-3.svg" alt="Multi-Agent AI Design project" width="100%"></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/mageshanand2007/code-pulse"><b>CodePulse</b></a><br>
-      AI-powered GitHub repository analyzer that evaluates code quality, security, and project health. Get instant insights and recommendations to improve your codebase.<br>
-      <img src="https://img.shields.io/badge/JavaScript-0B2A52?style=flat-square" alt="JavaScript"> <img src="https://img.shields.io/badge/AI-0B2A52?style=flat-square" alt="AI"> <img src="https://img.shields.io/badge/Code%20Quality-0B2A52?style=flat-square" alt="Code Quality">
+      <a href="https://github.com/mageshanand2007/code-pulse"><img src="assets/project-4.svg" alt="CodePulse project" width="100%"></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/mageshanand2007/SecondbrainAgent"><b>Second Brain</b></a><br>
-      AI-powered GitLab scanner that identifies TODOs, FIXMEs and HACKs, using Groq AI to prioritize technical debt.<br>
-      <img src="https://img.shields.io/badge/Groq-0B2A52?style=flat-square" alt="Groq"> <img src="https://img.shields.io/badge/GitLab-0B2A52?style=flat-square" alt="GitLab"> <img src="https://img.shields.io/badge/HTML-0B2A52?style=flat-square" alt="HTML">
+      <a href="https://github.com/mageshanand2007/SecondbrainAgent"><img src="assets/project-5.svg" alt="Second Brain project" width="100%"></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/mageshanand2007/Bit-Coin-Price-Prediction"><b>Bitcoin Price Prediction</b></a><br>
-      Machine learning project predicting Bitcoin prices using historical data, feature engineering and Ridge Regression.<br>
-      <img src="https://img.shields.io/badge/Python-0B2A52?style=flat-square" alt="Python"> <img src="https://img.shields.io/badge/Machine%20Learning-0B2A52?style=flat-square" alt="Machine Learning"> <img src="https://img.shields.io/badge/Ridge%20Regression-0B2A52?style=flat-square" alt="Ridge Regression">
+      <a href="https://github.com/mageshanand2007/Bit-Coin-Price-Prediction"><img src="assets/project-6.svg" alt="Bitcoin Price Prediction project" width="100%"></a>
     </td>
   </tr>
 </table>

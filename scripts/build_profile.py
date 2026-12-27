@@ -79,18 +79,19 @@ def text(x, y, s, size, fill=ICE, bold=False, anchor="start", ls=None):
 
 
 # ---------------------------------------------------------------- blockchain network visual
-# One large glowing electric-blue cube at the centre, smaller glass cubes around it, thin
-# network links with a flowing dash, and golden nodes at selected link points.
-# Geometry is projected here (isometric, three visible faces per cube); motion is SMIL only.
-NET_U = 62
+# One large electric-blue cube at the centre, six smaller cubes on a hexagonal ring around it,
+# thin network links, gold nodes on selected links, a soft ground shadow and reflections.
+# Isometric projection with three visible faces per cube; lighting comes from the gradients.
+# Motion is SMIL only: each cube bobs gently and the links carry a slow dash flow.
+NET_U = 60
 NET_CENTRE = 200
-CUBES = [
-    (0.0, 0.0, 0.0, 1.0),                       # 0: the large central cube
-    (-2.1, 0.2, -0.5, 0.42), (1.9, -0.4, 0.6, 0.42), (0.3, -1.9, -1.0, 0.36),
-    (-0.6, 1.9, 1.0, 0.36), (2.2, 1.0, -1.1, 0.30), (-2.0, -1.0, 1.4, 0.30),
-]
-NET_LINKS = [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 3), (2, 5)]
-GOLD_LINKS = {0, 2, 4, 6}                       # indices into NET_LINKS that carry a gold node
+RING_R = 2.3
+CUBES = [(0.0, 0.0, 0.0, 1.0)]
+for _k in range(6):
+    _t = math.radians(60 * _k)
+    CUBES.append((RING_R * math.cos(_t), 0.45 if _k % 2 else -0.35, RING_R * math.sin(_t), 0.42))
+NET_LINKS = [(0, i) for i in range(1, 7)] + [(i, i % 6 + 1) for i in range(1, 7)]
+GOLD_LINKS = {0, 2, 4}                          # indices into NET_LINKS that carry a gold node
 GOLD = "#FACC15"
 
 
@@ -116,6 +117,10 @@ def _network_inner():
     if "inner" in _NET:
         return _NET["inner"]
     centres = [_net_proj(c[0], c[1], c[2]) for c in CUBES]
+    shadow_c = _net_proj(0.0, -1.35, 0.0)          # ground plane below the cluster (+y is up)
+    shadow = (f'<ellipse cx="{shadow_c[0]:.1f}" cy="{shadow_c[1]:.1f}" rx="150" ry="30" fill="#000000" '
+              f'opacity="0.55" filter="url(#shd)"><animate attributeName="rx" values="150;136;150" dur="7s" '
+              f'repeatCount="indefinite"/></ellipse>')
     lines, nodes, cubes = [], [], []
     for n, (a, b) in enumerate(NET_LINKS):
         (x1, y1), (x2, y2) = centres[a], centres[b]
@@ -126,33 +131,36 @@ def _network_inner():
         if n in GOLD_LINKS:
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             nodes.append(
-                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="3.2" fill="{GOLD}" filter="url(#ngl)">'
+                f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="3.4" fill="{GOLD}" filter="url(#ngl)">'
                 f'<animate attributeName="opacity" values="0.55;1;0.55" dur="3s" begin="{n * 0.4:.1f}s" '
                 f'repeatCount="indefinite"/></circle>')
 
     for i in sorted(range(len(CUBES)), key=lambda k: sum(CUBES[k][:3])):
         big = i == 0
         if big:
-            fills = {"top": ("url(#nTop)", 0.94), "right": ("url(#nRight)", 0.92), "front": ("url(#nFront)", 0.9)}
+            fills = {"top": ("url(#nTop)", 0.95), "right": ("url(#nRight)", 0.93), "front": ("url(#nFront)", 0.9)}
         else:
-            fills = {"top": ("#22D3EE", 0.5), "right": ("#1D4ED8", 0.45), "front": ("#0E7490", 0.4)}
+            fills = {"top": ("url(#sTop)", 0.72), "right": ("url(#sRight)", 0.66), "front": ("url(#sFront)", 0.6)}
         faces = _cube_faces(CUBES[i])
         parts = []
         for name in ("right", "front", "top"):
-            poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in (_net_proj(*p) for p in faces[name]))
+            poly = " ".join(f"{x:.1f},{y:.1f}" for x, y in (_net_proj(*q) for q in faces[name]))
             fill, op = fills[name]
             parts.append(f'<polygon points="{poly}" fill="{fill}" fill-opacity="{op}" stroke="#E6FBFF" '
-                         f'stroke-opacity="0.6" stroke-width="1.1" stroke-linejoin="round"/>')
+                         f'stroke-opacity="0.65" stroke-width="1.1" stroke-linejoin="round"/>')
+            if name == "top":
+                # reflection: a soft white sheen across the top face
+                parts.append(f'<polygon points="{poly}" fill="url(#refl)" stroke="none"/>')
         t0, t1 = _net_proj(*faces["top"][0]), _net_proj(*faces["top"][1])
         parts.append(f'<line x1="{t0[0]:.1f}" y1="{t0[1]:.1f}" x2="{t1[0]:.1f}" y2="{t1[1]:.1f}" '
-                     f'stroke="#E6FBFF" stroke-opacity="0.9" stroke-width="1.4"/>')
-        bob = 3.5 if big else 2.5
-        dur = 6.0 if big else 5.0 + (i % 3) * 0.8
+                     f'stroke="#E6FBFF" stroke-opacity="0.95" stroke-width="1.5"/>')
+        bob = 3.5 if big else 2.2
+        dur = 6.5 if big else 5.0 + (i % 3) * 0.7
         cubes.append(
-            f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -{bob};0 0" '
-            f'dur="{dur:.1f}s" repeatCount="indefinite"/>' + "\n".join(parts) + "</g>")
+            f'<g filter="url(#cglow)"><animateTransform attributeName="transform" type="translate" '
+            f'values="0 0;0 -{bob};0 0" dur="{dur:.1f}s" repeatCount="indefinite"/>' + "\n".join(parts) + "</g>")
 
-    _NET["inner"] = "\n".join(lines) + "\n" + "\n".join(cubes) + "\n" + "\n".join(nodes)
+    _NET["inner"] = (shadow + "\n" + "\n".join(lines) + "\n" + "\n".join(cubes) + "\n" + "\n".join(nodes))
     return _NET["inner"]
 
 
@@ -163,9 +171,22 @@ def visual_defs():
             '<stop offset="1" stop-color="#1E3A8A"/></linearGradient>'
             '<linearGradient id="nFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/>'
             '<stop offset="1" stop-color="#0C4A6E"/></linearGradient>'
+            '<linearGradient id="sTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67E8F9"/>'
+            '<stop offset="1" stop-color="#1D4ED8"/></linearGradient>'
+            '<linearGradient id="sRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/>'
+            '<stop offset="1" stop-color="#172554"/></linearGradient>'
+            '<linearGradient id="sFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06B6D4"/>'
+            '<stop offset="1" stop-color="#083344"/></linearGradient>'
+            '<linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>'
+            '<stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.04"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>'
             '<filter id="ngl" x="-80%" y="-80%" width="260%" height="260%">'
             '<feGaussianBlur stdDeviation="3" result="b"/>'
             '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            '<filter id="cglow" x="-30%" y="-30%" width="160%" height="160%">'
+            '<feGaussianBlur stdDeviation="2.2" result="b"/>'
+            '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            '<filter id="shd" x="-50%" y="-200%" width="200%" height="500%">'
+            '<feGaussianBlur stdDeviation="10"/></filter>'
             '<filter id="pglow" x="-150%" y="-150%" width="400%" height="400%">'
             '<feGaussianBlur stdDeviation="1.6" result="b"/>'
             '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
@@ -182,8 +203,8 @@ def visual_group(cx, cy, k):
 
 
 # ---------------------------------------------------------------- hero (animated)
-HERO_W, HERO_H = 1280, 440
-CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE = 1050, 215, 1.0
+HERO_W, HERO_H = 1280, 500
+CRYSTAL_CX, CRYSTAL_CY, CRYSTAL_SCALE = 1095, 250, 0.95
 
 
 def avatar_particles(cx, cy, rnd):
@@ -305,6 +326,7 @@ def hero():
   <!-- blockchain visual: glass blocks, network nodes, data particles -->
   {crystal_svg}
 
+  <g transform="translate(-30 -2) scale(1.05)">
   <!-- avatar particles: small cyan/blue dots drifting around the mascot -->
   <g>
     {avatar_particles(166, 166, rnd)}
@@ -325,6 +347,7 @@ def hero():
   <g font-family="{FAMILY}">
     {chr(10).join(chip_svg)}
   </g>
+</g>
 </svg>
 '''
 
@@ -509,7 +532,76 @@ CARDS = {
 }
 
 
+# ---------------------------------------------------------------- featured project cards
+# Six identical glass cards. Every card goes through the same function with the same size,
+# so their glow, border, depth and shadow match exactly. The README wraps each card in a link.
+PROJECTS = [
+    ("Golden Hour", "Golden-Hour",
+     "AI-powered emergency assistance platform featuring intelligent voice interaction and real-time emergency support."),
+    ("FrostGuard", "Frost-Guard",
+     "Winter emergency management platform for Toronto, providing weather intelligence, risk monitoring and emergency coordination."),
+    ("Multi-Agent AI Design", "Multi-Agent-AI-design-Review",
+     "An AI-powered multi-agent system designed to review software architecture and engineering decisions. Uses coordinated AI agents to analyze designs, identify issues and provide actionable recommendations."),
+    ("CodePulse", "code-pulse",
+     "AI-powered GitHub repository analyzer that evaluates code quality, security, and project health. Get instant insights and recommendations to improve your codebase."),
+    ("Second Brain", "SecondbrainAgent",
+     "AI-powered GitLab scanner that identifies TODOs, FIXMEs and HACKs, using Groq AI to prioritize technical debt."),
+    ("Bitcoin Price Prediction", "Bit-Coin-Price-Prediction",
+     "Machine learning project predicting Bitcoin prices using historical data, feature engineering and Ridge Regression."),
+]
+PROJ_W = 640
+PROJ_INNER_W = 612 - 2 * 30
+PROJ_DESC_SIZE, PROJ_DESC_LEAD = 21, 31
+
+
+def project_card_height():
+    lines = max(len(wrap(desc, PROJ_INNER_W, PROJ_DESC_SIZE)) for _, _, desc in PROJECTS)
+    return 30 + 26 + 22 + 3 + 26 + lines * PROJ_DESC_LEAD + 30
+
+
+def project_card_svg(title, desc, card_h):
+    x, y, w = 14, 14, 612
+    h = card_h
+    svg_h = h + 40
+    lines = wrap(desc, PROJ_INNER_W, PROJ_DESC_SIZE)
+    body = [
+        f'<rect x="{x + 6}" y="{y + 14}" width="{w - 12}" height="{h - 10}" rx="22" fill="#000000" opacity="0.55" filter="url(#pshadow)"/>',
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="url(#pbg)"/>',
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h * 0.5:.0f}" rx="22" fill="url(#psheen)"/>',
+        f'<rect x="{x - 1}" y="{y - 1}" width="{w + 2}" height="{h + 2}" rx="23" fill="none" stroke="url(#pedge)" stroke-width="3" opacity="0.6" filter="url(#pglow)"/>',
+        f'<rect x="{x + 0.75}" y="{y + 0.75}" width="{w - 1.5}" height="{h - 1.5}" rx="22" fill="none" stroke="url(#pedge)" stroke-width="1.5"/>',
+        f'<line x1="{x + 22}" y1="{y + 1.5}" x2="{x + w - 22}" y2="{y + 1.5}" stroke="#E6FBFF" stroke-opacity="0.35" stroke-width="1"/>',
+        text(x + 30, y + 30 + 26, title, 26, ICE, bold=True),
+        f'<rect x="{x + 30}" y="{y + 30 + 26 + 10}" width="56" height="3" rx="1.5" fill="{CYAN}"/>',
+    ]
+    dy = y + 30 + 26 + 22 + 3 + 26
+    for i, line in enumerate(lines):
+        body.append(text(x + 30, dy + i * PROJ_DESC_LEAD, line, PROJ_DESC_SIZE, MUTED))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {PROJ_W} {svg_h}" width="{PROJ_W}" height="{svg_h}" role="img" aria-label="{esc(title)}">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2747"/><stop offset="1" stop-color="#061227"/></linearGradient>
+    <linearGradient id="psheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.09"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="pedge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CYAN}"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>
+    <filter id="pglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="pshadow" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <g font-family="{FAMILY}">
+{chr(10).join(body)}
+  </g>
+</svg>
+'''
+
+
+def write_projects():
+    h = project_card_height()
+    for i, (title, repo, desc) in enumerate(PROJECTS, start=1):
+        with open(os.path.join(ASSETS, f"project-{i}.svg"), "w", encoding="utf-8") as fh:
+            fh.write(project_card_svg(title, desc, h))
+    print(f"project-1..6.svg written at {PROJ_W}x{h + 40}")
+
+
 def main():
+    write_projects()
     with open(os.path.join(ASSETS, "hero.svg"), "w", encoding="utf-8") as fh:
         fh.write(hero())
     print("hero.svg written")
